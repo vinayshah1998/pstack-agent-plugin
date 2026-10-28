@@ -34,11 +34,15 @@ Use the `poteto-mode` skill for non-trivial engineering work. It selects a playb
 Representative skills include:
 
 - `how` for code and architecture walkthroughs.
+- `poteto-help` for installation, setup, and choosing the right skill or playbook.
+- `ketchup` for a plain-language catch-up and decision brief after autonomous work.
 - `why` for evidence-backed design history.
 - `architect` and `arena` for competing designs.
 - `swarm` for partitioned parallel work.
 - `interrogate` for adversarial review.
 - `pstack-tdd`, `blast-radius`, and `no-comments` for implementation quality.
+- `benchmark-checklist` and `principle-explain-the-number` for validating measured performance results.
+- `correct` for turning repeated agent mistakes into architecture, type, lint, CI, or test enforcement.
 - `technical-writing` and `unslop` for prose.
 - `comment-sicko` for independent comment review.
 - `triage-issue-reports` and `reproduce-and-fix-issues` for the portable Benny workflow contracts.

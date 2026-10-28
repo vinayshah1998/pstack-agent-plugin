@@ -2,10 +2,10 @@
 
 - Source repository: `https://github.com/cursor/plugins`
 - Source directory: `pstack/`
-- Source commit: `12d587dfb20741cafc376c42c696c5f6e2a64487`
-- Source plugin version: `0.15.5`
+- Source commit: `997ffc7fe26bdaa6478a14e7f5b8d5f9ed747102`
+- Source plugin version: `0.15.21`
 - Standalone subtree head before port edits: `29bb0c786e8beaa603893a36584244d7e0143639`
-- Portable plugin version: `0.15.5`
+- Portable plugin version: `0.15.21`
 - License: MIT
 
 The portable plugin version mirrors the source plugin version. It moves only when the parent's `.cursor-plugin/plugin.json` version moves, so port-only changes between parent releases do not bump it.
@@ -109,3 +109,80 @@ Known gap carried forward, not introduced here: eight skill files still name `~/
 - `skills/poteto-mode/playbooks/autopilot-full.md`, `skills/poteto-mode/playbooks/bug-fix.md`, `skills/poteto-mode/playbooks/feature.md`, `skills/poteto-mode/playbooks/refactoring.md`, `skills/poteto-mode/SKILL.md`: adapt. Took the parent workflow changes while preserving bounded current-session work, explicit external scheduling, project verification skills, and host role routing.
 - `skills/poteto-mode/playbooks/multi-phase-plan.md`, `skills/poteto-mode/scripts/check-plan.mjs`: adapt. The fork already expresses the new `swarm workers` role contract through portable host routing, so no byte change was needed.
 - `skills/reflect/SKILL.md`, `skills/show-me-your-work/SKILL.md`, `skills/swarm/SKILL.md`: adapt. Ported role-specific review dispatch, append-only multi-run audit semantics, and unavailable-agent fallback without client-private transcripts, guessed model identifiers, or workers that implicitly outlive the session.
+
+### 12d587d to 23e4138 (0.15.5 to 0.15.6)
+
+- `.cursor-plugin/plugin.json`: skip. The parent change only bumps the Cursor manifest version. The portable `plugin.json` mirrors `0.15.6` through the Agent Plugins manifest.
+- `README.md`: adapt. Added the new benchmark skill and measurement principle to the independent portable overview.
+- `agents/poteto-agent.md`, `skills/poteto-mode/SKILL.md`: adapt. Ported the fresh-subagent default, plain-language operator reversal, benchmark trigger, and measurement principle through host subagents while preserving Kiro runtime mapping and portable quality gates.
+- `docs/guide/08-principles.md`, `docs/guide/README.md`: port. Added Explain the Number and advanced the documented principle count to 24.
+- `skills/benchmark-checklist/SKILL.md`, `skills/principle-explain-the-number/SKILL.md`: port. Added the new measurement procedure and principle with the Cursor-only frontmatter field stripped.
+- `skills/poteto-mode/playbooks/autopilot-full.md`, `skills/poteto-mode/playbooks/autopilot-stack.md`: adapt. Ported hourly audits, per-unit branch pushes, fresh PR owners, and the new merge-prep checks. Kept available host agents, project verification skills, root-relative paths, and the explicit external-scheduler fallback.
+- `skills/poteto-mode/playbooks/multi-phase-plan.md`, `skills/poteto-mode/scripts/check-plan.mjs`: adapt. Removed the retired goal predicate and changed the audit contract to an hourly externally scheduled tick, with bounded current-session work when no scheduler exists.
+- `skills/poteto-mode/playbooks/hillclimb.md`, `skills/poteto-mode/playbooks/perf-issue.md`: port. Added benchmark-checklist validation for baselines, harnesses, and reported measurements.
+- `skills/poteto-mode/playbooks/opening-a-pr.md`: port. Added host-provided PR tool routing and tightened the PR body contract.
+- `skills/swarm/SKILL.md`: adapt. Ported fresh worker respawn wording while preserving host role routing and bounded in-session dispatch.
+- `skills/technical-writing/SKILL.md`: port. Removed the inline source-attribution lines without changing the writing rules.
+- `skills/typescript-best-practices/references/patterns.md`: port. Replaced the cast-based validation example with schema-owned parsing and an annotated validator example.
+
+### 23e4138 to e43c7ee (0.15.6 to 0.15.9)
+
+- `.cursor-plugin/plugin.json`: skip. The parent change only bumps the Cursor manifest version. The portable `plugin.json` mirrors `0.15.9` through the Agent Plugins manifest.
+- `README.md`: adapt. Added `correct` to the independent portable overview instead of copying the parent skill table and client-specific examples.
+- `skills/architect/SKILL.md`: adapt. Ported the agent-contributor design rule while preserving the fork's `architecture candidates` role and host-agent fallback.
+- `skills/architect/references/design-red-flags.md`, `skills/benchmark-checklist/SKILL.md`: port. Added the new agent-safe design checks and updated the performance-playbook reference.
+- `skills/correct/SKILL.md`: port. Added the new correction-enforcement skill with the Cursor-only frontmatter field stripped.
+- `skills/poteto-mode/playbooks/hillclimb.md`, `skills/poteto-mode/playbooks/perf-issue.md`: adapt. Ported the ordered performance mantras while preserving the `performance investigation` role and project verification mapping.
+
+### e43c7ee to 4e5b1cf (0.15.9 to 0.15.10)
+
+- `.cursor-plugin/plugin.json`: skip. The parent change only bumps the Cursor manifest version. The portable `plugin.json` mirrors `0.15.10` through the Agent Plugins manifest.
+- `README.md`: adapt. Added `poteto-help` to the independent portable overview instead of copying the parent skill table and Cursor examples.
+- `docs/guide/01-setup.md`, `docs/guide/02-poteto-mode.md`: adapt. Ported the persistent-mode guidance through the optional Kiro `pstack-poteto` agent profile instead of Cursor Custom Modes.
+- `docs/guide/05-build-and-clean.md`: adapt. Kept Kiro's description-driven TypeScript skill loading instead of copying Cursor's explicit invocation requirement. No fork bytes changed.
+- `docs/guide/README.md`: port. Added the new `poteto-help` guide link.
+- `skills/poteto-help/SKILL.md`: adapt. Added the help router with Kiro Power installation, role-map paths, agent-profile persistence, host subagents, collision-safe skill names, and bounded fallbacks for Cursor-only capabilities.
+
+### 4e5b1cf to df58112 (0.15.10 to 0.15.15)
+
+- `.cursor-plugin/plugin.json`, `README.md`: skip. The parent manifest changes only the Cursor version and the independent fork README does not carry the changed model-default and invocation tables.
+- `docs/guide/01-setup.md`, `docs/guide/02-poteto-mode.md`, `docs/guide/03-understand.md`, `docs/guide/04-design.md`, `docs/guide/05-build-and-clean.md`, `docs/guide/06-verify-and-ship.md`, `docs/guide/07-overnight.md`, `docs/guide/09-make-it-yours.md`, `docs/guide/10-recipes-and-pitfalls.md`, `docs/guide/README.md`: adapt. Ported the new prompting, design, verification, cost, forensics, correction, bot-UI, and unattended-work guidance. Preserved Kiro skill paths, collision-safe skill names, worktree isolation, host scheduling, bounded monitoring, external webhook handling, and explicit cloud-session operation.
+- `docs/guide/08-principles.md`: port. Took the new benchmark and correction guidance unchanged.
+- `skills/architect/references/runner-prompt.md`, `skills/blast-radius/SKILL.md`: port. Took the client-neutral wording changes.
+- `skills/poteto-help/SKILL.md`, `skills/poteto-help/references/prompting.md`, `skills/poteto-help/references/recipes.md`: adapt. Added the prompting and recipe references, stripped the Cursor-only invocation gate, and preserved Kiro skill discovery, role mapping, collision-safe skill names, worktree isolation, and bounded unattended execution.
+- `skills/setup-pstack/SKILL.md`: adapt. Changed the default Kiro reasoning budget from `unlimited` and `max` to `large` and `xhigh` without changing model identifiers.
+- `skills/architect/SKILL.md`, `skills/arena/SKILL.md`, `skills/how/SKILL.md`, `skills/interrogate/SKILL.md`, `skills/poteto-mode/SKILL.md`, `skills/poteto-mode/scripts/orch/orch.test.ts`, `skills/reflect/SKILL.md`, `skills/why/SKILL.md`: adapt. The portable role map already represents the parent's model-panel changes, so these paths require no byte change.
+
+### df58112 to 978ca6e (0.15.15 to 0.15.17)
+
+- `.cursor-plugin/plugin.json`: skip. The parent change only bumps the Cursor manifest version. The portable `plugin.json` mirrors `0.15.17` through the Agent Plugins manifest.
+- `README.md`: adapt. Added `ketchup` to the independent portable overview instead of copying the parent skill table.
+- `skills/ketchup/SKILL.md`: port. Added the chat catch-up and action-item briefing skill with the Cursor-only frontmatter field stripped.
+- `skills/architect/SKILL.md`, `skills/arena/SKILL.md`, `skills/how/SKILL.md`, `skills/interrogate/SKILL.md`: adapt. Took the prompt reductions while preserving `setup-pstack` roles, host subagent dispatch, permission-enforced read-only behavior, and `$KIROCREW_SCRATCH` output paths.
+- `skills/poteto-help/SKILL.md`: adapt. Added `ketchup` to the router while preserving Kiro installation, role mapping, collision-safe names, and bounded runtime fallbacks.
+- `skills/poteto-mode/SKILL.md`: adapt. Ported the reduced principle and playbook index plus Explain the Number while preserving Kiro autonomy, authoring, verification, scheduling, transcript, and subagent rules.
+- `skills/poteto-mode/playbooks/opening-a-pr.md`: adapt. Ported the shorter PR-writing rules and preserved `/deslop` through an available-host fallback instead of a fixed provider dependency.
+- `skills/reflect/SKILL.md`, `skills/reflect/references/divergent-reviewer.md`, `skills/reflect/references/judgment-reviewer.md`, `skills/reflect/references/tooling-reviewer.md`: adapt. Ported the distilled review flow while keeping explicit transcript inputs, portable role routing, permission-enforced evidence access, and approved external writes.
+- `skills/why/SKILL.md`: adapt. Ported the shorter evidence workflow while preserving active-host MCP discovery, `setup-pstack` roles, and tool-enforced read-only access.
+- `skills/benchmark-checklist/SKILL.md`, `skills/figure-it-out/SKILL.md`, `skills/interrogate/references/reviewer-prompt.md`, `skills/interrogate/references/rubric.md`, `skills/poteto-mode/playbooks/trace-forensics.md`, `skills/principle-build-the-lever/SKILL.md`, `skills/principle-encode-lessons-in-structure/SKILL.md`, `skills/principle-explain-the-number/SKILL.md`, `skills/principle-minimize-reader-load/SKILL.md`, `skills/principle-model-the-domain/SKILL.md`, `skills/principle-never-block-on-the-human/SKILL.md`, `skills/principle-redesign-from-first-principles/SKILL.md`, `skills/principle-subtract-before-you-add/SKILL.md`, `skills/principle-test-behavior-not-implementation/SKILL.md`, `skills/principle-type-system-discipline/SKILL.md`, `skills/reflect/references/synthesizer.md`, `skills/technical-writing/SKILL.md`, `skills/unslop/SKILL.md`, `skills/why/references/epistemics.md`, `skills/why/references/investigator-prompt.md`, `skills/why/references/sources/code-archaeology.md`, `skills/why/references/sources/datadog.md`, `skills/why/references/sources/sentry.md`, `skills/why/references/synthesizer-prompt.md`: port. Took the parent prompt reductions unchanged after removing Cursor-only frontmatter where present.
+
+### 978ca6e to e5a02f8 (0.15.17 to 0.15.19)
+
+- `.cursor-plugin/plugin.json`: skip. The parent change only bumps the Cursor manifest version. The portable `plugin.json` mirrors `0.15.19` through the Agent Plugins manifest.
+- `agents/comment-sicko.md`, `agents/poteto-agent.md`: adapt. The Kiro adapters already use the collision-safe `pstack-comment-sicko` profile and run `poteto-mode` in the current chat, so the parent agent rename and delegate-only contract require no byte change.
+- `plugin.json`: adapt. The parent adds an Agent Plugins 1.0 manifest that the fork already owns. Mirrored the version while preserving the fork repository metadata and `dev.kiro` extension.
+- `README.md`: adapt. The independent fork README already directs the current chat to run `poteto-mode` and names the Kiro reviewer profile, so the parent client examples require no byte change.
+- `skills/how/references/explorer-prompt.md`, `skills/ketchup/SKILL.md`, `skills/poteto-mode/playbooks/babysit.md`, `skills/principle-encode-lessons-in-structure/SKILL.md`, `skills/principle-exhaust-the-design-space/SKILL.md`, `skills/principle-guard-the-context-window/SKILL.md`, `skills/principle-laziness-protocol/SKILL.md`, `skills/why/references/sources/code-archaeology.md`, `skills/why/references/sources/incident-postmortem.md`, `skills/why/references/sources/sentry.md`, `skills/why/references/sources/slack.md`: port. Took the parent prompt reductions, catch-up visuals, and duplicate-rule removals unchanged.
+- `skills/no-comments/SKILL.md`: adapt. The Kiro workflow already routes through the permission-enforced `pstack-comment-sicko` profile, so the parent agent-id rename requires no byte change.
+- `skills/poteto-mode/playbooks/worktree-cleanup.md`, `skills/poteto-mode/scripts/worktree-audit.sh`: adapt. Ported configurable and default-branch merge checks while preserving optional explicit transcript input, cross-platform timestamps, missing-tool fallbacks, and host-neutral worktree paths.
+- `skills/poteto-mode/scripts/check-plan.mjs`, `skills/poteto-mode/scripts/check-plan.test.ts`, `skills/poteto-mode/scripts/package.json`: adapt. Ported CommonMark-style fence handling and its regression suite, then translated the fixture to the portable `swarm workers` role and hourly audit tick.
+- `skills/poteto-mode/scripts/watch-pr/fakes.test-helper.ts`, `skills/poteto-mode/scripts/watch-pr/github.test.ts`, `skills/poteto-mode/scripts/watch-pr/github.ts`, `skills/poteto-mode/scripts/watch-pr/policy.test.ts`, `skills/poteto-mode/scripts/watch-pr/policy.ts`, `skills/poteto-mode/scripts/watch-pr/types.ts`: port. Added review-thread pagination, fail-closed page parsing, cross-page Bugbot counting, and regression coverage.
+- `skills/poteto-mode/SKILL.md`: adapt. Added the parent rule that the current chat owns the playbook while preserving host subagents and `setup-pstack` role routing.
+- `skills/unslop/SKILL.md`: adapt. Removed the redundant always-apply phrase while continuing to strip the Cursor-only frontmatter field.
+
+### e5a02f8 to 997ffc7 (0.15.19 to 0.15.21)
+
+- `.cursor-plugin/plugin.json`: skip. The parent change only bumps the Cursor manifest version. The portable `plugin.json` mirrors `0.15.21` through the Agent Plugins manifest.
+- `agents/poteto-agent.md`, `skills/poteto-mode/SKILL.md`: adapt. Ported the absolute skill-path requirement through Kiro subagent prompts while preserving the portable runtime mapping and host role routing.
+- `plugin.json`: adapt. Mirrored the parent version while preserving the fork repository metadata and `dev.kiro` extension.
+- `skills/create-verification-skill/SKILL.md`: adapt. Ported usable-state readiness, missing seed-precondition failures, and stand-in disclosure while preserving `.kiro/skills/` paths.
