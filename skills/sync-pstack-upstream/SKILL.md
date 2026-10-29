@@ -56,7 +56,9 @@ node skills/sync-pstack-upstream/scripts/status.mjs \
 
 `--refresh` fetches only the parent checkout. Omit it for an offline comparison. Add `--fail-on-changes` when a CI check should return exit code 3 for an available update.
 
-Stop when the state is `up-to-date`. If the checker fails, fix the reported repository, remote, commit, or history problem before reviewing content.
+For Crew scheduling, follow the source-owned `agent-sops/sync-pstack-in-crew.sop.md` from the maintenance repository. Its `crew-gates.mjs` commands check writer ownership, every-path dispositions, promotion, checkout delivery and collision-safe native links. Use the confirmed existing scheduler identity and memory boundary. Preserve the current model and effort mapping.
+
+A source state of `up-to-date` does not establish completion. Inspect remote `sync/upstream`, remote `main`, the delivered checkout and installation links independently. Recover pending promotion or delivery before a no-change exit. If the checker fails, fix the reported repository, remote, commit, or history problem before reviewing content.
 
 ## Port every changed path
 
