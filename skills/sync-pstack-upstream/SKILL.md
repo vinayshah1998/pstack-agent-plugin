@@ -56,7 +56,7 @@ node skills/sync-pstack-upstream/scripts/status.mjs \
 
 `--refresh` fetches only the parent checkout. Omit it for an offline comparison. Add `--fail-on-changes` when a CI check should return exit code 3 for an available update.
 
-For Crew scheduling, follow the source-owned `agent-sops/sync-pstack-in-crew.sop.md` from the maintenance repository. Its `crew-gates.mjs` commands check writer ownership, every-path dispositions, promotion, checkout delivery and collision-safe native links. Use the confirmed existing scheduler identity and memory boundary. Preserve the current model and effort mapping.
+For a recurring Crew update, follow the source-owned update-only `agent-sops/sync-pstack-in-crew.sop.md` from the maintenance repository. It does not register or trigger scheduled jobs. Use `agent-sops/bootstrap-pstack-in-crew.sop.md` only when the operator explicitly authorizes restoring or verifying the schedule. Bootstrap releases its source lease before registration and the first scheduled trigger. Existing wakes must not invoke bootstrap. The `crew-gates.mjs` commands check normalized writable boundaries, writer ownership, every-path dispositions, promotion, checkout delivery and collision-safe native links. Use the confirmed existing identity and memory boundary. Preserve the current model and effort mapping.
 
 A source state of `up-to-date` does not establish completion. Inspect remote `sync/upstream`, remote `main`, the delivered checkout and installation links independently. Recover pending promotion or delivery before a no-change exit. If the checker fails, fix the reported repository, remote, commit, or history problem before reviewing content.
 

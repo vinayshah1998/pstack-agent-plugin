@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { existsSync, lstatSync, mkdtempSync, mkdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -237,4 +237,153 @@ test("a missing push receipt and failed promotion never trigger a false no-chang
   assert.equal(okay("inspect-delivery", ...deliveryArgs(f)).state, "links-pending");
   assert.equal(okay("reconcile-delivery", ...applyArgs(f)).state, "converged");
   assert.ok(lstatSync(join(f.destination, "pstack-tdd")).isSymbolicLink());
+}));
+
+test("trailing-slash writable directory aliases are rejected before planning or any write", () => withRoot(root => {
+  const fork = join(root, "fork");
+  const target = skill(fork, "poteto-mode");
+  const destinationAlias = join(root, "destination-alias");
+  const state = join(root, "state");
+  symlinkSync(target, destinationAlias, "dir");
+  okay("lease-acquire", "--state-dir", state, "--owner", owner);
+  const before = readFileSync(join(target, "SKILL.md"), "utf8");
+  for (const spelling of [destinationAlias + "/", destinationAlias + "/./", destinationAlias + "///"]) {
+    const args = ["links", "--fork", fork, "--destination", spelling];
+    rejected(/real directory/, ...args);
+    rejected(/real directory/, ...args, "--apply", "--state-dir", state, "--owner", owner);
+    assert.equal(existsSync(join(target, "poteto-mode")), false);
+    assert.equal(readFileSync(join(target, "SKILL.md"), "utf8"), before);
+  }
+}));
+
+test("trailing-slash state aliases never create, resume or release a lease through the target", () => withRoot(root => {
+  const foreign = join(root, "foreign");
+  const alias = join(root, "state-alias");
+  mkdirSync(foreign);
+  writeFileSync(join(foreign, "user-data.txt"), "preserve this directory\n");
+  symlinkSync(foreign, alias, "dir");
+  for (const spelling of [alias + "/", alias + "/./", alias + "///"]) {
+    rejected(/real directory/, "lease-acquire", "--state-dir", spelling, "--owner", owner);
+    rejected(/real directory/, "lease-release", "--state-dir", spelling, "--owner", owner);
+    assert.equal(existsSync(join(foreign, "writer-lease")), false);
+    assert.equal(readFileSync(join(foreign, "user-data.txt"), "utf8"), "preserve this directory\n");
+  }
+  okay("lease-acquire", "--state-dir", foreign, "--owner", other);
+  const record = join(foreign, "writer-lease", "owner.json");
+  const bytes = readFileSync(record, "utf8");
+  for (const spelling of [alias + "/", alias + "/./", alias + "///"]) {
+    rejected(/real directory/, "lease-acquire", "--state-dir", spelling, "--owner", other);
+    rejected(/real directory/, "lease-release", "--state-dir", spelling, "--owner", other);
+    assert.equal(readFileSync(record, "utf8"), bytes);
+  }
+}));
+
+test("the recurring prompt reaches only update instructions and cannot reach bootstrap registration or triggering steps", () => {
+  const root = resolve(dirname(script), "../../..");
+  const prompt = readFileSync(join(root, "dev.kiro", "crew", "pstack-upstream-sync.prompt.md"), "utf8");
+  const references = [...prompt.matchAll(/\{\{maintenance_repo\}\}\/agent-sops\/([a-z0-9-]+\.sop\.md)/g)].map(match => match[1]);
+  assert.deepEqual([...new Set(references)], ["sync-pstack-in-crew.sop.md"]);
+  const recurring = readFileSync(join(root, "agent-sops", references[0]), "utf8");
+  assert.equal(/Register one bounded schedule|Run one bounded job|cron\s+(add|trigger)/i.test(recurring), false, "Recurring instructions contain bootstrap scheduling steps");
+  assert.equal(/bootstrap-pstack-in-crew\.sop\.md/.test(prompt + recurring), false, "Recurring instructions reach bootstrap");
+  assert.match(prompt, /execution_kind=scheduled/);
+  const bootstrap = readFileSync(join(root, "agent-sops", "bootstrap-pstack-in-crew.sop.md"), "utf8");
+  const release = bootstrap.indexOf("You MUST run crew-gates.mjs lease-release");
+  const registration = bootstrap.indexOf("You MUST use managed_by or add_managed_job");
+  const trigger = bootstrap.indexOf("You MUST trigger the one captured job");
+  assert.ok(release >= 0 && registration > release && trigger > registration, "Bootstrap must release source ownership before registration and triggering");
+});
+
+test("two concurrent owners acquire exactly one persistent writer lease", async () => {
+  const root = mkdtempSync(join(tmpdir(), "pstack-crew-concurrency-"));
+  try {
+    const state = join(root, "state");
+    const launch = id => new Promise((resolveResult, reject) => {
+      const child = spawn(process.execPath, [script, "lease-acquire", "--state-dir", state, "--owner", id], { timeout: 30000 });
+      let stdout = "";
+      let stderr = "";
+      child.stdout.on("data", chunk => { stdout += chunk; });
+      child.stderr.on("data", chunk => { stderr += chunk; });
+      child.on("error", reject);
+      child.on("close", status => resolveResult({ id, status, stdout, stderr }));
+    });
+    const results = await Promise.all([launch(owner), launch(other)]);
+    const winners = results.filter(result => result.status === 0);
+    const losers = results.filter(result => result.status === 2);
+    assert.equal(winners.length, 1, JSON.stringify(results));
+    assert.equal(losers.length, 1, JSON.stringify(results));
+    assert.equal(JSON.parse(winners[0].stdout).state, "acquired");
+    assert.equal(JSON.parse(readFileSync(join(state, "writer-lease", "owner.json"), "utf8")).owner, winners[0].id);
+    rejected(/another run/, "lease-release", "--state-dir", state, "--owner", losers[0].id);
+    assert.equal(okay("lease-release", "--state-dir", state, "--owner", winners[0].id).state, "released");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("bootstrap handoff lets distinct fresh recurring owners update repeatedly without assuming the bootstrap lease", () => withRoot(root => {
+  const f = fixture(root);
+  writeFileSync(join(f.fork, "docs", "upstream.md"), `- Source repository: \`https://example.com/cursor/plugins\`\n- Source directory: \`pstack/\`\n- Source commit: \`${f.latest}\`\n- Source plugin version: \`1.1.0\`\n`);
+  const accepted = commit(f.fork, "accepted source fixture");
+  git(f.remote, "fetch", f.fork, "HEAD");
+  git(f.remote, "update-ref", "refs/heads/main", accepted);
+  git(f.remote, "update-ref", "refs/heads/sync/upstream", accepted);
+  okay("lease-acquire", "--state-dir", f.state, "--owner", owner);
+  assert.equal(okay("reconcile-delivery", ...applyArgs(f)).state, "converged");
+  rejected(/another run/, "lease-acquire", "--state-dir", f.state, "--owner", other);
+  okay("lease-release", "--state-dir", f.state, "--owner", owner);
+  const third = "33333333333333333333333333333333";
+  for (const fresh of [other, third]) {
+    assert.equal(okay("lease-acquire", "--state-dir", f.state, "--owner", fresh).state, "acquired");
+    const args = applyArgs(f);
+    args[args.indexOf("--owner") + 1] = fresh;
+    assert.equal(okay("reconcile-delivery", ...args).state, "converged");
+    assert.equal(okay("lease-release", "--state-dir", f.state, "--owner", fresh).state, "released");
+  }
+  assert.equal(existsSync(join(f.state, "writer-lease")), false);
+  assert.equal(git(f.installed, "rev-parse", "HEAD"), accepted);
+}));
+
+test("divergent maintenance history blocks preflight and installation writes", () => withRoot(root => {
+  const f = fixture(root);
+  okay("lease-acquire", "--state-dir", f.state, "--owner", owner);
+  writeFileSync(join(f.fork, "local-work.md"), "preserve unpublished maintenance work\n");
+  const local = commit(f.fork, "local maintenance branch");
+  writeFileSync(join(f.installed, "independent-main.md"), "accepted independent change\n");
+  const accepted = commit(f.installed, "independent accepted main");
+  git(f.remote, "fetch", f.installed, "HEAD");
+  git(f.remote, "update-ref", "refs/heads/main", accepted);
+  git(f.remote, "update-ref", "refs/heads/sync/upstream", accepted);
+  assert.equal(okay("inspect-delivery", ...deliveryArgs(f)).state, "maintenance-drift");
+  rejected(/Maintenance history/, "preflight", ...deliveryArgs(f), "--model-map", f.model, "--expected-model-hash", f.modelHash);
+  const result = okay("reconcile-delivery", ...applyArgs(f));
+  assert.equal(result.state, "maintenance-drift");
+  assert.equal(result.applied, false);
+  assert.equal(git(f.fork, "rev-parse", "HEAD"), local);
+  assert.equal(git(f.installed, "rev-parse", "HEAD"), accepted);
+  assert.equal(existsSync(join(f.destination, "pstack-tdd")), false);
+}));
+
+test("remote drift during a real checkout fast-forward stops link writes and converges on retry", () => withRoot(root => {
+  const f = fixture(root);
+  okay("lease-acquire", "--state-dir", f.state, "--owner", owner);
+  skill(f.fork, "correct");
+  writeFileSync(join(f.fork, "docs", "upstream.md"), `- Source repository: \`https://example.com/cursor/plugins\`\n- Source directory: \`pstack/\`\n- Source commit: \`${f.latest}\`\n- Source plugin version: \`1.1.0\`\n`);
+  const accepted = commit(f.fork, "first accepted source");
+  writeFileSync(join(f.fork, "later-source.md"), "later accepted source\n");
+  const later = commit(f.fork, "later accepted source");
+  git(f.remote, "fetch", f.fork, "HEAD");
+  git(f.remote, "update-ref", "refs/heads/main", accepted);
+  git(f.remote, "update-ref", "refs/heads/sync/upstream", accepted);
+  const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
+  const hook = join(f.installed, ".git", "hooks", "post-merge");
+  writeFileSync(hook, `#!/bin/sh\nset -eu\ngit -C ${quote(f.remote)} update-ref refs/heads/main ${quote(later)}\ngit -C ${quote(f.remote)} update-ref refs/heads/sync/upstream ${quote(later)}\n`, { mode: 0o755 });
+  rejected(/Remote refs moved during delivery/, "reconcile-delivery", ...applyArgs(f));
+  assert.equal(git(f.installed, "rev-parse", "HEAD"), accepted);
+  assert.equal(existsSync(join(f.destination, "correct")), false);
+  assert.equal(JSON.parse(readFileSync(join(f.state, "writer-lease", "owner.json"), "utf8")).owner, owner);
+  const retried = okay("reconcile-delivery", ...applyArgs(f));
+  assert.equal(retried.state, "converged");
+  assert.equal(retried.delivered, later);
+  assert.equal(readlinkSync(join(f.destination, "correct")), join(f.installed, "skills", "correct"));
 }));

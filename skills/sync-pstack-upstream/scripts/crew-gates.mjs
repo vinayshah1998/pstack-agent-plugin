@@ -113,10 +113,24 @@ function checkDispositions(options) {
   return { state: "complete", count: seen.size, dispositions: counts, sourceCommit: ledger.sourceCommit };
 }
 
+function directoryBoundary(value, label) {
+  if (!isAbsolute(value)) throw new Error(`${label} must be absolute.`);
+  const normalized = resolve(value);
+  try {
+    const metadata = lstatSync(normalized);
+    if (!metadata.isDirectory() || metadata.isSymbolicLink()) {
+      throw new Error(`${label} must be a real directory, not a link.`);
+    }
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  return normalized;
+}
+
 function leasePaths(options) {
-  const stateDir = required(options, "state-dir");
   const owner = required(options, "owner");
-  if (!isAbsolute(stateDir) || !ownerPattern.test(owner)) throw new Error("Lease requires an absolute state directory and a 32-hex owner ID.");
+  if (!ownerPattern.test(owner)) throw new Error("Lease requires a 32-hex owner ID.");
+  const stateDir = directoryBoundary(required(options, "state-dir"), "State directory");
   const lock = join(stateDir, "writer-lease");
   return { stateDir, owner, lock, record: join(lock, "owner.json") };
 }
@@ -132,7 +146,7 @@ function assertLease(options) {
 function acquireLease(options) {
   const paths = leasePaths(options);
   mkdirSync(paths.stateDir, { recursive: true, mode: 0o700 });
-  if (lstatSync(paths.stateDir).isSymbolicLink()) throw new Error("A symlinked state directory is refused.");
+  directoryBoundary(paths.stateDir, "State directory");
   try {
     mkdirSync(paths.lock, { mode: 0o700 });
   } catch (error) {
@@ -185,22 +199,14 @@ function preflight(options) {
   const main = remote.get("refs/heads/main");
   if (!main || main !== remote.get("refs/heads/sync/upstream")) throw new Error("Remote promotion is incomplete or refs disagree; reconcile before editing.");
   if (git(installed, "rev-parse", "HEAD") !== main) throw new Error("Installed source differs from accepted remote main; reconcile with a clean fast-forward first.");
-  git(fork, "merge-base", "--is-ancestor", main, "HEAD");
+  if (!ancestor(fork, main, "HEAD")) throw new Error("Maintenance history does not extend accepted remote main; preserve it and reconcile before editing.");
   const status = sourceStatus(options);
   return { state: status.state, remoteMain: main, modelMapSha256: modelHash, source: status.source, forkHead: status.fork.headCommit };
 }
 
 function linkPlan(options) {
   const fork = realpathSync(required(options, "fork"));
-  const destination = required(options, "destination");
-  if (!isAbsolute(destination)) throw new Error("The installation destination must be absolute.");
-  try {
-    if (!lstatSync(destination).isDirectory() || lstatSync(destination).isSymbolicLink()) {
-      throw new Error("The installation destination must be a real directory, not a link.");
-    }
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-  }
+  const destination = directoryBoundary(required(options, "destination"), "The installation destination");
   const skillsRoot = join(fork, "skills");
   const paths = [];
   for (const entry of readdirSync(skillsRoot, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -243,6 +249,7 @@ function links(options) {
   const plan = linkPlan(options);
   if (options.apply) {
     mkdirSync(plan.destination, { recursive: true });
+    directoryBoundary(plan.destination, "The installation destination");
     for (const path of plan.paths) {
       if (path.action === "create") symlinkSync(path.target, path.link, "dir");
     }
@@ -309,6 +316,8 @@ function inspectDelivery(options) {
     state = "fetch-required";
   } else if (remote.main !== remote.sync) {
     state = ancestor(fork, remote.main, remote.sync) ? "promotion-pending" : "remote-drift";
+  } else if (!ancestor(fork, remote.main, localSource)) {
+    state = "maintenance-drift";
   } else if (delivered !== remote.main) {
     state = ancestor(fork, delivered, remote.main) ? "delivery-pending" : "installed-drift";
   } else if (plan.paths.some(path => path.action === "create")) {
@@ -327,7 +336,7 @@ function reconcileDelivery(options) {
   assertModel(options);
   const before = inspectDelivery(options);
   if (before.dirt.maintenance || before.dirt.installed) throw new Error("Dirty checkout; preserve work before delivery reconciliation.");
-  if (["fetch-required", "promotion-pending", "remote-drift", "installed-drift"].includes(before.state)) return { ...before, applied: false };
+  if (["fetch-required", "promotion-pending", "remote-drift", "maintenance-drift", "installed-drift"].includes(before.state)) return { ...before, applied: false };
   const { fork, installed } = repositoryIdentity(options);
   const current = remoteHeads(fork);
   if (current.main !== before.remote.main || current.sync !== before.remote.sync) throw new Error("Remote refs drifted before delivery; retry inspection.");

@@ -32,8 +32,16 @@ A kernel flock around each short tool invocation releases between agent edits. I
 
 A persistent directory lease covers the whole agent run with no background process. It trades automatic stale-lock deletion for explicit, safe resumption. The scheduler's in-flight check remains an additional guard, not the only one. Heavy builds use a separate bounded flock because their subprocess lifetime is a single operation.
 
+## Bootstrap and recurring ownership
+
+`agent-sops/sync-pstack-in-crew.sop.md` performs one update. Its scheduled entrypoint has no registration or scheduled-job triggering steps. A manual source owner may use the same core without claiming a scheduled execution.
+
+`agent-sops/bootstrap-pstack-in-crew.sop.md` alone owns schedule restoration and the first verification trigger. It completes the bootstrap source run and releases that owner's lease before registration or triggering. The recurring prompt selects only the update procedure and allocates a fresh owner per wake. A retained bootstrap lease blocks handoff rather than being assumed by the next actor.
+
+Directory arguments must be absolute and are lexically normalized before their final component is inspected. Destination and state directory symlinks are refused before writes, including trailing-slash and dot spellings. Existing source-target aliases remain valid when their filesystem canonical directory matches. Divergent maintenance ancestry is a blocked delivery state even if accepted main is already installed.
+
 ## Decision and limits
 
 Use the persistent lease and one small CLI. Keep publication, scheduler authoring, credentials, profile admission and semantic judgment outside it. The CLI writes no provenance or version and never pushes. All source edits remain in a dedicated maintenance worktree.
 
-The sketch was checked against the installed architect red flags. The lease and link policies have one owner, and all counts derive from the checker. Independent architecture and review candidates could not execute because KAS rejected the selected template's relative prompt path. No alternate profile was used to evade that refusal. These gates remain unpublished until independent review is available.
+The sketch was checked locally against the installed architect red flags. The earlier classic-v2 checkpoint reviewer launches failed before execution. The parent later obtained capability-enforced plan and implementation reviews with unavailable model and effort. Implementation review blocked the first unit on writable-boundary spelling and bootstrap recursion. The targeted correction has isolated regression and lease-handoff proof, but remains unpublished until fresh review. Local Git fixtures model refs and real checkout merges; they do not prove live GitHub push, promotion or scheduled execution.
