@@ -531,18 +531,18 @@
     {
       "sourcePath": "skills/poteto-mode/scripts/watch-pr/github.ts",
       "targetPath": "skills/poteto-mode/scripts/watch-pr/github.ts",
-      "disposition": "port",
-      "reason": "Port exact upstream owner-approval gate classification and mandatory cross-repository identity from gh. Exclude fork heads from local base lookup and child traversal. The reader uses quoted argv-only read APIs, no forge writes; complete owner/callers/launcher/bootstrap reviewed before tests.",
+      "disposition": "adapt",
+      "reason": "Preserve upstream owner-gate classification, gateOr name/behavior and cross-repository identity exactly, while removing only the three internal classification-narration comments accepted by parent whole-port review. Retain the external fork-ref note. No forge write or executable behavior change; final watcher gates cover the adapted target.",
       "unit": "watcher-retirement-cleanup",
-      "targetSha256": "7ba193190d488c8ce0982c85234ebea026e9a595703e99a3c3df0fcd640ddd18"
+      "targetSha256": "d0afc62da0e4b4f6dde2a625d75dd86d8db3dc72f84c3431b660dd039b8ac116"
     },
     {
       "sourcePath": "skills/poteto-mode/scripts/watch-pr/github.test.ts",
       "targetPath": "skills/poteto-mode/scripts/watch-pr/github.test.ts",
-      "disposition": "port",
-      "reason": "Port exact upstream real-wrapper/fake-gh boundary regressions for fork identity, same-name parent/child isolation, bounded fork-main recursion and owner-gate classification. These tests failed against pre-port production for intended reasons, then pass without live forge calls or installing dependencies.",
+      "disposition": "adapt",
+      "reason": "Preserve all upstream wrapper/fake-gh fork, gate and bounded-recursion regressions and assertions, while removing only the single timeout-narration comment accepted by parent whole-port review. The explicit timeout and termination assertions remain. Final watcher tests exercise this adapted target without live forge operations or installation.",
       "unit": "watcher-retirement-cleanup",
-      "targetSha256": "9d9f644388f3516364d47f5eb96c1f977dd6f560bd6005b660d90d3b367cf4b9"
+      "targetSha256": "ba4c8a5ff344d6b8f775698eb6ddcbdbb3cfa96c32828498da44ed8787002c40"
     },
     {
       "sourcePath": "skills/poteto-mode/scripts/watch-pr/policy.ts",
