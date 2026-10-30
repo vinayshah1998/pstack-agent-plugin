@@ -36,7 +36,7 @@ On Kiro, apply the selected effort through the independent `reasoning_effort` di
 
 ## 4. Map roles
 
-Show every role with its current model or named agent. Also list each retired role line dropped in step 2. Mark any explicit identifier outside the applicable detected set as needing a choice. Ask whether to accept it as-is or change specific roles, offering detected models or agents plus `inherit-parent` and `auto` as options. Both aliases inherit the parent chat model when the host supports that behavior. Prefer structured input over free text when available. For panel roles (`adversarial reviewers`, `arena candidates and judge`, and `architecture candidates`), use a list only when the host can dispatch its entries independently: one subagent runs per entry, so the list length sets fan-out. `swarm workers` is the default role assignment for every worker unless a race assigns another role per arm.
+Show every role with its current model or named agent. Also list each retired role line dropped in step 2. Mark any explicit identifier outside the applicable detected set as needing a choice. Ask whether to accept it as-is or change specific roles, offering detected models or agents plus `inherit-parent` and `auto` as options. Both aliases inherit the parent chat model when the host supports that behavior. Prefer structured input over free text when available. For panel roles (`adversarial reviewers`, `arena candidates and judge`, and `architecture candidates`), use a list only when the host can dispatch its entries independently: one subagent runs per entry, so the list length sets fan-out. Arena chooses one judge in preference order from verified families other than the parent's; `auto` and `inherit-parent` do not qualify as cross-family judges. Report unknown family attribution or unavailable judging rather than guessing. `swarm workers` is the default role assignment for every worker unless a race assigns another role per arm.
 
 Map these roles to an available model or named agent:
 
@@ -96,3 +96,7 @@ Replace `auto` only with validated model or agent identifiers. Replace the budge
 ## 7. Offer project verification
 
 Check whether the project has a way to drive the real app for proof, such as a `verify-*` skill or an existing harness. If neither exists, offer once: "Want a project-local verification skill so agents can drive the app the way a user does and prove changes work?" On Kiro, generated project skills belong under `.kiro/skills/`; invoke the available `create-verification-skill` mechanism only after the user agrees. On no, move on without pushing.
+
+## 8. Offer formal verification separately
+
+Check for a project-local formal verify skill naming code, properties, bounds and a model checker, prover or code-level verifier. If none exists and the project has a costly race or invariant that tests rarely reach, offer `create-formal-verification-skill` once. Generate it under `.kiro/skills/` only after the user agrees. If the user declines, continue without pressure. No verifier availability, install authority, formal proof or model/permission change follows from the offer itself.

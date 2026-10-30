@@ -1,5 +1,7 @@
 ### Feature
 
+Resolve each subagent's model and independent effort through the approved role map, including explicit model-specific overrides. Use speed only when the host exposes it independently and the user scope permits it; otherwise report the control unavailable and keep identifiers unchanged.
+
 **You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
 
 1. `how` over the affected subsystem.

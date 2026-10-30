@@ -1,5 +1,7 @@
 ### Eval
 
+Resolve each subagent's model and independent effort through the approved role map, including explicit model-specific overrides. Use speed only when the host exposes it independently and the user scope permits it; otherwise report the control unavailable and keep identifiers unchanged.
+
 **You own the experiment design. Plan, blind, run, synthesize.**
 
 **Non-negotiables for blinding:**
@@ -19,7 +21,7 @@
 3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
 4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. Same prompt to each.
 5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C. Judge sees outputs by sanitized label and the rubric, never a model name.
-6. **Verify the chain from transcripts, not self-report.** Read each candidate's local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names this path). Do not glob across `~/.cursor/projects/*/`. That crosses workspace boundaries and reads private chats from unrelated projects. Look at which files each candidate actually opened. Grade chain-following from the files it really read plus the shape of the code, never from the candidate's own claims.
+6. **Verify actual execution, not self-report.** Use each candidate's authorized supplied transcript/export or supported run/session reader. Never scan undocumented Kiro stores or unrelated workspaces. Grade file-read and action evidence against code artifacts. If only a partial digest is available, report that evidence gap rather than inventing chain-following proof.
 7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
 
 **Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.

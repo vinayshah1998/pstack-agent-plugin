@@ -1,5 +1,7 @@
 ### Trace forensics
 
+Resolve each subagent's model and independent effort through the approved role map, including explicit model-specific overrides. Use speed only when the host exposes it independently and the user scope permits it; otherwise report the control unavailable and keep identifiers unchanged.
+
 **You own the diagnosis from the artifact.**
 
 Distinct from **Runtime forensics**, which instruments the live process. Here the capture already exists. The artifact is a fixed dataset, read it, don't re-run it. Keep tooling generic: a DevTools or trace parser for cpuprofile and `.json.gz`, a text editor for a spindump, your heap tooling for a heapsnapshot.

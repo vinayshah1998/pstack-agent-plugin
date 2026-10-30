@@ -1,5 +1,7 @@
 ### Runtime forensics
 
+Resolve each subagent's model and independent effort through the approved role map, including explicit model-specific overrides. Use speed only when the host exposes it independently and the user scope permits it; otherwise report the control unavailable and keep identifiers unchanged.
+
 **You own the diagnosis. Instrument the live process, don't theorize from source.** The deliverable is a cited diagnosis, not a fix.
 
 1. Capture the live signal on the matching surface via the control skill: a CPU profile for a spinning process, a heap snapshot for a leak, a CDP trace for a visual glitch. A real artifact, not a guess.

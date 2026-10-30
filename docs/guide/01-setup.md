@@ -4,13 +4,9 @@ In this page you install the plugin, choose a reasoning budget, pick which model
 
 ## Install the plugin
 
-In a Cursor chat, run:
+In Kiro IDE, open Powers, choose Add Custom Power, and select this repository or its local root. Use the supported CLI Powers interface to inspect the installation. Supported installation can replace an existing same-name Power, so preserve an existing install until the operator approves the exact reversible replacement. The Kiro integration guide describes optional profile installation and validation.
 
-```text
-/add-plugin pstack
-```
-
-Cursor confirms the plugin is installed.
+Official upstream also carries a generated Claude Code adapter. That adapter's client names and hosted behavior are not automatically supplied by this Kiro fork. Other Agent Plugins clients must use their own supported installation and verified adapters.
 
 ## Pick your budget and models
 
@@ -28,13 +24,15 @@ You only override what you care about. A role with no line in the rule keeps the
 
 You might be wondering what happens if you use Auto. Set a role to `inherit-parent` or `auto` and pstack omits the subagent `model` field, so the subagent inherits your parent chat model. Both values mean the same thing, and neither is a model slug. For a panel role the value is a list, and one subagent runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/swarm` worker unless a race names a model for each arm.
 
-## Accept the verification offer, or don't
+## Accept the verification offers, or don't
 
 At the end of setup, `/setup-pstack` looks for a way to prove app behavior in your project, either a `verify-*` skill or an existing harness. If it finds neither, it offers once to generate one with [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md).
 
 Say yes and it writes `.kiro/skills/verify-<app>/`, a project-local skill that teaches agents to drive your app the way a user does. It proves the skill works once before handing it over. Say no and setup moves on. You can run `create-verification-skill` yourself any time. [Verify and ship](./06-verify-and-ship.md#create-a-project-verification-skill) covers it in depth.
 
 If you're new to pstack, say yes. An agent that can check its own work keeps going until the check passes. An agent that can't hands every result back to you to check by hand. Of everything in this guide, the verification skill pays off the most.
+
+After this, setup can offer `create-formal-verification-skill` once when the project has a costly race, invariant, state machine or parser case that ordinary tests rarely reach. It records bounds and assumptions instead of claiming proof of the entire system. Generate the project-local `.kiro/skills/` workflow only after the user agrees; unavailable verifiers remain a blocked check or draft.
 
 After setup, start a new chat. The role map and reasoning budget apply to new sessions.
 

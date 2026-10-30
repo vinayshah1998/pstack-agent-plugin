@@ -25,6 +25,7 @@ Check the state that changes the answer, and mention it only when it does:
 
 - No project `.kiro/steering/pstack-models.md` and no user `~/.kiro/steering/pstack-models.md` means `/setup-pstack` hasn't run for this scope, so each role uses its skill default.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
+- No formal verify skill naming covered code and a verifier means no formal property check is recorded for the project. Mention `create-formal-verification-skill` for costly races, invariants or parser cases that tests rarely reach. If covered code changed since its recorded sync commit, route to `maintain-formal-verification-skill` to distinguish drift from a real bug.
 
 When the model rule is missing and it matters, ask whether the user wants to pick a model for each role and a reasoning budget now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:
 
@@ -34,7 +35,7 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 ## Get set up
 
 1. In Kiro IDE, open **Powers**, choose **Add Custom Power**, and import the repository or its local root.
-2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps a model or named agent to each role, and writes a steering file. The map applies to new chats.
+2. Run [`/setup-pstack`](../setup-pstack/SKILL.md) only when the user wants configuration changes. It asks for a reasoning budget, maps a model or named agent to each role, and writes a steering file. The map applies to new chats. It can offer project verification and formal-verification skills separately when absent; generation requires the user's agreement.
 3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.
 
 Installing exposes the skills through Kiro Powers. Nothing runs until the user asks for work. Kiro can select a skill from its description, and the user can name one directly. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
@@ -58,11 +59,14 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | The user wants to | Skill |
 |---|---|
 | Do any non-trivial task with rigor | [`/poteto-mode`](../poteto-mode/SKILL.md) |
+| Check the agent understood the goal before starting | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
+| Rewrite a prompt deeper, not larger, while keeping the user's choices open | [`/sharpen`](../sharpen/SKILL.md) |
 | Know how code works now, or where new code should live | [`/how`](../how/SKILL.md) |
 | Know why code is shaped this way, or where a number came from | [`/why`](../why/SKILL.md) |
 | Understand a change or subsystem, explained plainly | [`/pstack-teach`](../pstack-teach/SKILL.md) |
 | Catch up on their own recent work on a topic | [`/recall`](../recall/SKILL.md) |
-| Catch up on everything in this chat since their last message, with enough context to decide each action item | [`/ketchup`](../ketchup/SKILL.md) |
+| Catch up on what changed in this chat since the last message, with every waiting decision understandable from the reply | [`/ketchup`](../ketchup/SKILL.md) |
+| Get the same catch-up as subtitled slides when the host has video tooling | `ketchup-video`, when available; report unavailable rendering rather than a fabricated artifact |
 | Know what a small diff could break outside itself | [`/blast-radius`](../blast-radius/SKILL.md) |
 | Settle types and module shape before code that crosses a function boundary | [`/architect`](../architect/SKILL.md) |
 | Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |
@@ -76,6 +80,9 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Hear the last reply again in plain words | [`/bro`](../bro/SKILL.md) |
 | Give agents a scripted way to drive the app and prove behavior | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |
 | Bring a verification skill and its feature map back in line with the app | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
+| Formally verify a costly race, invariant or case tests rarely reach | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
+| Distinguish formal-verification drift from bugs after covered code changes | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
+| Interpret TLA+ checker results as states and shortest counterexample paths | `statechart`, when available; do not claim charts from an unavailable tool |
 | Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
@@ -111,7 +118,7 @@ Playbooks are step lists inside `/poteto-mode`, not skills, so they have no slas
 - "land the stack" runs Shipping.
 - "take over this branch" runs Session pickup.
 - "pause safely" runs Pause safely.
-- "full autopilot on this queue" runs Autopilot-full. "stack them, don't ship" runs Autopilot-stack.
+- "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
 - "run the eval playbook" runs Eval.
 
 Without `/poteto-mode`, a phrase such as "babysit this pr" can start another host skill for the same job. The Playbooks section of [`poteto-mode`](../poteto-mode/SKILL.md) lists every playbook and when it applies. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.

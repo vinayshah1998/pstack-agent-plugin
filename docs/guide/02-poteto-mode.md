@@ -25,7 +25,7 @@ flowchart TD
     J --> K
 ```
 
-The diagram shows the common routes. There are also playbooks for hillclimbing a metric, diagnosing runtime symptoms and captured traces, prototypes, visual parity, authoring and evaluating skills, autonomous runs, babysitting a PR or stack to merge-ready, shipping a verified stack, running a PR queue on autopilot, orchestrating project-scale programs, session pickup, pausing safely, multi-phase plans, and worktree cleanup. The [playbook directory](../../skills/poteto-mode/playbooks/) has the full set.
+The diagram shows common routes. Other playbooks cover hillclimbing, runtime and trace diagnosis, prototypes, visual parity, skill authoring/evaluation, autonomous runs, opening a PR, babysitting to merge-ready, verified shipping, independent PR queues or dependency stacks, project-scale orchestration, pickup, pause, multi-phase plans and safe worktree cleanup. The [playbook directory](../../skills/poteto-mode/playbooks/) has the full set.
 
 ## Say the goal, not the ceremony
 
@@ -64,7 +64,7 @@ For a noisy report, such as a long thread or a vague bug, make the restatement t
 /poteto-mode read this thread. restate the underlying issue in your own words, in plain english. don't change any code yet.
 ```
 
-A misreading shows up in the restatement, before any code exists. Correct it there, and it costs you one message instead of one wrong fix.
+A misreading shows up in the restatement before code exists. Correct it there. For only a goal restatement, use `in-your-own-words` without starting a playbook. When the prompt itself needs refinement, `sharpen` identifies a deeper approach, raw evidence, specific methods and an outside success check, then rewrites the prompt while preserving the user's choices. It does not perform the task. Read its rewrite before sending it under `poteto-mode`.
 
 ## Follow up short
 

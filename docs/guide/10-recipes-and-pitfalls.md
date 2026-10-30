@@ -18,7 +18,11 @@ Mechanics first, history second. Each skill's report tells you which sources it 
 /poteto-mode read this thread. restate the underlying issue in your own words, in plain english. don't change any code yet.
 ```
 
-A misreading shows up in the restatement, where it costs one message to correct. Keep your own theory to yourself until the agent has stated its own.
+A misreading shows up in the restatement. Keep your own theory separate until the agent states its understanding. `in-your-own-words` requests only that restatement without starting a playbook.
+
+## Sharpen before sending a prompt
+
+`sharpen` identifies an expert's deeper method, raw evidence and outside success check, then rewrites the request without doing the task or deciding the user's choices. Read the rewrite before sending it under poteto-mode.
 
 ## Prototype before you pick
 
@@ -42,7 +46,7 @@ Ask only after the design settles. The plan is the deliverable, and it names the
 ask /arena for a second opinion on this thread and our approach
 ```
 
-Your current design becomes one candidate among several, and the synthesis tells you whether the panel found something better or confirmed what you had. Cheap insurance before a costly commitment.
+Your current design becomes one candidate among several. The synthesized artifact and evidence show whether the panel found something better or confirmed it. This is useful before an expensive-to-reverse design decision.
 
 ## Check independent slices in parallel
 
@@ -58,7 +62,7 @@ Each worker owns one package. The parent waits for every slice and returns one `
 /interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's an actual bug or regression in behavior.
 ```
 
-The qualifiers do real work. "don't change anything yet" keeps it read-only, and the nitpick rule pre-filters the noise so `Act on` findings are worth your time.
+The request limits the scope to review; tools and permissions must enforce any read-only boundary. Keep only findings whose commands were rerun and showed an intent-breaking failure, with unsupported execution explicitly left as a gap.
 
 ## Fix a bug through a failing test
 
@@ -75,6 +79,10 @@ The qualifiers do real work. "don't change anything yet" keeps it read-only, and
 ```
 
 "if it repros on main" lets the run stop early when the bug is already gone. The video lets you check the fix before you read the diff.
+
+## Prove what ordinary tests rarely reach
+
+`create-formal-verification-skill` can check a costly retry, lease or state invariant within stated bounds. Require real-code alignment, mutation sensitivity and readable counterexamples; an unavailable tool is blocked and a pass is not proof of the entire system.
 
 ## Vet a number before you post it
 
@@ -134,6 +142,10 @@ You rarely need more words. You need the right name, and [the principles page](.
 
 That's the whole prompt. [`/bro`](../../skills/bro/SKILL.md) restates the last message like one human talking to another, no jargon, shorter. Use it when a reply is technically thorough and you still don't know what it said.
 
+## Catch up on a running chat
+
+`ketchup` reports actual changes since the last user message and lists waiting decisions with evidence and risk without changing the work. When available, `ketchup-video` renders a short subtitled version and leaves waiting decisions as text. Missing media tooling remains an explicit gap rather than a fabricated video.
+
 ## The pitfalls
 
 - **Enumerating skills in the prompt.** "use /how then /architect then /arena" reorders steps the playbook already sequences. State the goal and constraints. Name a skill only to override a default.
@@ -141,12 +153,12 @@ That's the whole prompt. [`/bro`](../../skills/bro/SKILL.md) restates the last m
 - **Leading with your theory of the cause.** The agent searches wherever you pointed. Ask it to restate the problem first, then share your hunch.
 - **Taking the first design.** One attempt locks in the first shape the model thought of. Ask for prototypes or `/architect` and pick from evidence.
 - **Polishing an abstract plan.** Adversarial review of a plan with no code behind it invents risks that will never happen. Settle the open questions with prototypes, then review what got built.
-- **Parallel agents in one worktree.** They overwrite each other and the diff becomes archaeology. Give each writer its own worktree, or use separately operated cloud sessions when the host supports them.
+- **Parallel agents in one worktree.** They overwrite each other and obscure ownership. Give every writer its own worktree; separately operated cloud sessions are optional only when the host and user scope support them.
 - **Looping before you trust the loop.** A loop that can't verify its own work only makes unchecked work faster. Get the verification skill working first.
 - **Trusting an unvetted number.** A warm cache or a skipped code path can fake a speedup. Run `/benchmark-checklist` before the number goes anywhere.
 - **Correcting the same mistake by hand.** A correction in chat helps one run. `/correct` fixes the repo so no later run repeats it.
 - **Using `/arena` for coverage.** `/arena` repeats one design or code brief, then picks a base and grafts the best parts. `/swarm` partitions slices or declared race arms and aggregates one report.
-- **Accepting every review comment.** Bots and humans both file real catches and noise in one list. `/interrogate` sorts findings into act-on and dismissed buckets with reasons, and you can override either way.
+- **Accepting every review comment.** Bots and humans file both real catches and noise. Interrogate keeps run-proven intent failures and names dropped findings with reasons. The user can challenge a verdict with evidence.
 - **Treating `auto` as a model slug.** `auto` and `inherit-parent` mean "omit the model field so the subagent inherits the parent chat model." [Setup](./01-setup.md) covers the roles.
 - **Reporting success off a green build.** A build proves it compiles. Ask for the real command, flow, stored value, or profile, and expect the evidence in the reply.
 - **Writing a `SKILL.md` freehand.** Route it through the [Authoring or modifying a skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md) so validation and review happen.

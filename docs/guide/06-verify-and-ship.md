@@ -1,6 +1,6 @@
 # Verify the result and open a PR
 
-"It compiles" is not evidence. The [Prove It Works principle](../../skills/principle-prove-it-works/SKILL.md) makes the agent check the real artifact before it reports success, and your job is to make "the real artifact" checkable. This page covers stating a finish condition, vetting a measured number, generating a verification skill for your app, opening the PR, and driving it to merged.
+"It compiles" is not evidence. The [Prove It Works principle](../../skills/principle-prove-it-works/SKILL.md) makes the agent check the real artifact before it reports success, and your job is to make "the real artifact" checkable. This page covers a finish condition, measured-number checks, real-app verification, a bounded formal property check, opening a PR and driving it toward merge.
 
 Verification is the slowest step in most agent work, because it's the step that usually waits on a human. Make the agent able to do it, and you stop being the bottleneck. Skip it, and running more agents only gets you more unchecked work to review.
 
@@ -14,7 +14,7 @@ Put what done means in the first prompt, in whatever words fit:
 /poteto-mode add json output to this command. text output stays byte-identical, the json parses, both run against the sample project. show me the evidence.
 ```
 
-Now the agent has three checks it can run, not a mood to satisfy. When the reply comes back, it should carry the exact commands and outputs. If a check couldn't run, a good reply says "inconclusive", and you should treat a confident reply without evidence as a red flag.
+Now the agent has three checks it can run, not a mood to satisfy. The reply should carry exact commands and observed outputs. A check that could not run remains inconclusive; confidence without evidence is a warning sign.
 
 Match the check to the change:
 
@@ -26,7 +26,7 @@ Match the check to the change:
 
 Ask for the proof as an artifact you can inspect yourself: the failing test and then the passing one, a before-and-after video, the trace, the screenshot. If the fix already merged, ask for the same check again on main. An artifact beats a plausible explanation, because you can challenge it without replaying the whole run.
 
-For a small diff you don't fully trust, [`/blast-radius`](../../skills/blast-radius/SKILL.md) finds what it could break elsewhere. It picks the one fact the change is safe because of and proves it by running code instead of writing an essay about it.
+For a small diff you do not fully trust, [`/blast-radius`](../../skills/blast-radius/SKILL.md) finds the one fact making it safe and proves that fact by running code, rather than arguing for it.
 
 ## Vet a measured number with `/benchmark-checklist`
 
@@ -58,7 +58,7 @@ The UI bullet above hides a real requirement. The agent needs a scripted way to 
 
 [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) interviews the repository, not you. It works out what a user touches, how the app launches locally, what can drive it (an existing harness first, otherwise browser and CDP, a PTY, or plain HTTP), what evidence proves behavior, and whether two instances can run side by side. It asks you only what the code can't answer.
 
-It writes `.kiro/skills/verify-<app>/`, agent-facing instructions with exact Launch, Doctor, Drive, Evidence, and Cleanup sections, plus a feature map under `features/` that indexes what the app does and what result proves each feature works. The skill ships a [worked feature-map example](../../skills/create-verification-skill/references/feature-map-example/) with a README index and one file per feature using the four required H2s. Before handing it over, the generator proves the skill once end to end: launch, doctor check, drive one feature, capture evidence, clean up. If that proof fails, don't use the output.
+It writes `.kiro/skills/verify-<app>/` with exact Launch, Doctor, Drive, Evidence and Cleanup instructions, a Helpers section for shipped scripts, and a feature map naming observable results. The [worked feature-map example](../../skills/create-verification-skill/references/feature-map-example/) shows the required structure. Before handoff, the generator runs launch, readiness checks, a real feature, evidence capture and cleanup, then confirms the evidence survived cleanup. Failed or unavailable execution remains a draft or blocked result, not proof.
 
 From then on, "verify it in the app" is a step any agent can execute, in this repo, with no setup conversation. Name it in the prompt when you want the proof in a specific form:
 
@@ -91,7 +91,19 @@ Apps change and feature maps rot. Run this regularly. Use a supported scheduler 
 /maintain-verification-skill
 ```
 
-[`/maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md) audits the generated skill: one read-only source reader per feature in parallel, then one live pass that drives every mapped feature. It ends in exactly one of three outcomes. `clean` means full coverage and nothing to ship. `changed` means one PR of proven corrections, confined to the verification skill's own directory. `blocked` names the blocker. It never edits product code. If the live pass catches a product regression, it reports the regression instead of papering over it in docs.
+[`/maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md) audits the generated skill through permission-enforced source readers and a live pass over every mapped feature. Clean means coverage verified with nothing to ship, changed means one bounded verification-skill correction, and blocked names missing execution or evidence. It never hides a product regression with a doc edit.
+
+## Prove a property with a formal verification skill
+
+A real-app verification skill proves driven paths. Costly concurrency, retry, parser or state-machine failures may require a bounded model checker, code-level verifier or proof. Use `create-formal-verification-skill` to choose a promise from real code, name why its failure matters, and select an available tool appropriate to the question. TLA+ is a common small-design-model choice; direct code verifiers or generated real-code inputs may fit other properties.
+
+The generated `.kiro/skills/` workflow records covered files/functions, bounds, assumptions, a reproducible command and last aligned commit. It must catch an authorized isolated broken variant before handoff. A passing model does not prove the whole product, and a missing tool is blocked or draft. Existing code failures are reported with counterexamples in code terms; product edits require their own user scope.
+
+After covered code changes without rechecking, use `maintain-formal-verification-skill`. It updates the verification from the code, distinguishes intentional contract changes from drift or bugs, reruns and proves the revised check can still fail. A blocked check cannot advance its sync commit.
+
+## Show behavior as a statechart when available
+
+The `statechart` skill can interpret TLA+ behavior as reader-facing states and shortest counterexample paths. Keep chart generation linked to the checked model and verify any alleged bug path against real code before presenting it as a product finding. If the skill, verifier or rendering tool is unavailable, disclose the gap rather than inventing a chart. Do not copy machine-specific command paths into generated workflows.
 
 ## Open the PR
 
@@ -109,7 +121,7 @@ An open PR starts collecting blockers immediately. Checks fail, reviewers commen
 /poteto-mode babysit this pr. get it green.
 ```
 
-Babysit watches the PR with a bundled watcher and takes blockers in order: conflicts, then review threads, then CI. Every known fix batches into one push, so the checks restart once instead of after every fix. The comment triage is skeptical, because humans and bots file real catches and noise in the same list. A real finding gets a fix, and noise gets dismissed with the disproof posted on the thread. When all you want is status, ask smaller and Babysit answers without starting the loop:
+Babysit watches the PR through a supported GitHub watcher or an available verified forge CLI, and takes blockers in order: conflicts, review threads, then CI. Known fixes batch into one named push only when publication is authorized. Triage noise skeptically and keep actual disproof. Status-only requests return a bounded snapshot without starting a loop:
 
 ```text
 /poteto-mode check on pr 123. anything outstanding?
