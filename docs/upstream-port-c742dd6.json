@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "state": "partial-port-not-accepted",
+  "pinnedSourceCommit": "997ffc7fe26bdaa6478a14e7f5b8d5f9ed747102",
+  "sourceCommit": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c",
+  "sourceVersion": "0.15.36",
+  "inventoryFingerprint": "a490fd37bcff79887c7beb8ed2a8e4e5b94e553c278b2cb3663c390c5569987f",
+  "inventoryPathCount": 489,
+  "remainingUndispositioned": 482,
+  "paths": [
+    {
+      "sourcePath": "skills/principle-attack-the-premise/SKILL.md",
+      "targetPath": "skills/principle-attack-the-premise/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Port the direct premise-test and evidence-distribution procedure. Preserve the portable name/description frontmatter by excluding disable-model-invocation. No client tool or model assumptions occur in the body.",
+      "unit": "host-neutral-principles",
+      "targetSha256": "43ca6835f1678ab55016ab101e5b47413e9fdfaaedfb77e42dac702b510df9f4"
+    },
+    {
+      "sourcePath": "skills/principle-explain-the-number/SKILL.md",
+      "targetPath": "skills/principle-explain-the-number/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Port the before-run decision and noise-floor rule. Keep portable frontmatter, exclude the unsupported invocation field, and retain the existing benchmark/proof skill references without introducing model routing.",
+      "unit": "host-neutral-principles",
+      "targetSha256": "415aa700fbdc1dd7dc5dc7d34bcb91abe07534a7c7ee8f1cd6d9f57187446c30"
+    },
+    {
+      "sourcePath": "skills/principle-fix-root-causes/SKILL.md",
+      "targetPath": "skills/principle-fix-root-causes/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Port the legitimate-state distinction, persisted-state investigation and cheap-signal guidance. Only the unsupported frontmatter invocation field is excluded; no Kiro-specific content is replaced.",
+      "unit": "host-neutral-principles",
+      "targetSha256": "e148a7bdbb56c9e1b1382d9fd2c2239acf672b98dfd0027458884dc33c30a71b"
+    },
+    {
+      "sourcePath": "skills/principle-make-operations-idempotent/SKILL.md",
+      "targetPath": "skills/principle-make-operations-idempotent/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Port state-derived convergence and evidence-based staleness guidance instead of client lifecycle recipes. Preserve portable frontmatter. This generic guidance does not override the updater's reviewed rule against removing or assuming an active lease.",
+      "unit": "host-neutral-principles",
+      "targetSha256": "74d80172141c4b4bad93220b092e4aac563c3a5b9b4b678dcb4e3ec415e3b69d"
+    },
+    {
+      "sourcePath": "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "targetPath": "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Port the upstream reduction while retaining the existing descriptive trigger and external-compatibility applicability limits. Remove only the unsupported invocation field; no client adapter or API is deleted.",
+      "unit": "host-neutral-principles",
+      "targetSha256": "25c0840e4f9fef35fd1ede4292b95a4b79c61bbaab31131e1de2afa1a7319bfa"
+    },
+    {
+      "sourcePath": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "targetPath": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Port observable-contract versus internal-restructure checks and valid external-effect/invariant cases. Preserve portable frontmatter by excluding the invocation field. This changes guidance only and does not weaken the accepted updater regressions.",
+      "unit": "host-neutral-principles",
+      "targetSha256": "0d1092aefb21dbf94a1a0af5534e1679b944c5b6d2b38103fd57d1ed571514a2"
+    },
+    {
+      "sourcePath": "skills/principle-type-system-discipline/SKILL.md",
+      "targetPath": "skills/principle-type-system-discipline/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Port the upstream reduction to semantic brands, boundary parsing and authoritative schemas. Keep the high-level impossible-state/exhaustiveness trigger and portable frontmatter. No concrete Kiro types, model identifiers or steering are changed.",
+      "unit": "host-neutral-principles",
+      "targetSha256": "a2682ce671a196a18bc766f3312cc77814dcbe7f93d24dbd08d1fabf6369bc13"
+    }
+  ]
+}
