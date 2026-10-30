@@ -2,10 +2,10 @@
 
 - Source repository: `https://github.com/cursor/plugins`
 - Source directory: `pstack/`
-- Source commit: `997ffc7fe26bdaa6478a14e7f5b8d5f9ed747102`
-- Source plugin version: `0.15.21`
+- Source commit: `c742dd61706fbacc1b95f1a20b7b988cf096ce6c`
+- Source plugin version: `0.15.36`
 - Standalone subtree head before port edits: `29bb0c786e8beaa603893a36584244d7e0143639`
-- Portable plugin version: `0.15.21`
+- Portable plugin version: `0.15.36`
 - License: MIT
 
 The portable plugin version mirrors the source plugin version. It moves only when the parent's `.cursor-plugin/plugin.json` version moves, so port-only changes between parent releases do not bump it.
@@ -186,3 +186,13 @@ Known gap carried forward, not introduced here: eight skill files still name `~/
 - `agents/poteto-agent.md`, `skills/poteto-mode/SKILL.md`: adapt. Ported the absolute skill-path requirement through Kiro subagent prompts while preserving the portable runtime mapping and host role routing.
 - `plugin.json`: adapt. Mirrored the parent version while preserving the fork repository metadata and `dev.kiro` extension.
 - `skills/create-verification-skill/SKILL.md`: adapt. Ported usable-state readiness, missing seed-precondition failures, and stand-in disclosure while preserving `.kiro/skills/` paths.
+
+### 997ffc7 to c742dd6 (0.15.21 to 0.15.36)
+
+All 489 changed source paths are dispositioned in `docs/upstream-port-c742dd6.json`: 413 port, 74 adapt and two skip decisions. The accepted source is the immutable commit recorded above. Newer changes outside that commit are not part of this acceptance.
+
+The reviewed implementation is fork commit `bf7edf05abba49b7dff540cf1f90dfb07d5a6eb9`, tree `f2e3c82855d78c06fff3b3c59e39f0e9174b0082`. Independent Standards and Spec reviews passed within their recorded coverage. Focused review passed the four comment deletions and final validation-tool corrections. Reviewer model and reasoning effort were unavailable. Exact fixture equivalence covers the 362 corpus paths rather than individual review of every fixture body.
+
+Validation at that implementation records 368 statechart passes without skips, strict full statechart compilation without added `skipLibCheck`, 14 updater tests, 61 watcher and plan tests, and 62-skill package validation. Renderer proof is offline SVG, parser and theme behavior, not browser pixels. The earlier watcher declaration and `skipLibCheck` qualification remains separate. The final standalone validation helper refuses preexisting children before setup, binds current helper and fixture hashes, and fingerprints the full resolved compiler package.
+
+This release acceptance changes only the portable version, provenance and disposition metadata. The implementation's historical whole-tree receipts apply to the reviewed commit above, not to the later metadata-only release commit. Publication, remote promotion, native delivery and actual Crew consumption are separate checks.

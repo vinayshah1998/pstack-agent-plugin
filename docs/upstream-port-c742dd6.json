@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "port-complete-awaiting-whole-review",
+  "state": "accepted-reviewed-source",
   "pinnedSourceCommit": "997ffc7fe26bdaa6478a14e7f5b8d5f9ed747102",
   "sourceCommit": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c",
   "sourceVersion": "0.15.36",
@@ -5089,7 +5089,7 @@
       "sourcePath": ".cursor-plugin/plugin.json",
       "targetPath": ".cursor-plugin/plugin.json",
       "disposition": "skip",
-      "reason": "Exclude the complete Cursor-only manifest, registration fields, logo/category/tags and client agents. Its 0.15.36 release value remains a proposal until whole-port review; no Cursor manifest or same-name Power is installed.",
+      "reason": "Exclude the complete Cursor-only manifest, registration fields, logo/category/tags and client agents. Accept its reviewed 0.15.36 release value through the portable manifest after complete dispositions and independent review; no Cursor manifest or same-name Power is installed.",
       "unit": "final-entrypoints-and-metadata",
       "targetSha256": null
     },
@@ -5119,9 +5119,9 @@
       "sourcePath": "plugin.json",
       "targetPath": "plugin.json",
       "disposition": "adapt",
-      "reason": "Keep the valid Agent Plugins1.0 portable manifest, fork homepage/repository and dev.kiro extension. The only source delta is a release bump; retain 0.15.21 until all path review and whole independent review authorize provenance/release acceptance. No unsupported client field is imported.",
+      "reason": "Keep the valid Agent Plugins1.0 portable manifest, fork homepage/repository and dev.kiro extension. Mirror the reviewed 0.15.36 release after complete path dispositions and independent whole/focused review. No unsupported client field or executable change is imported by release acceptance.",
       "unit": "final-entrypoints-and-metadata",
-      "targetSha256": "9bec9468a8b3dad52703ab2646eac99dbeb77d584a7b94c46d2f236ba0bd1f6c"
+      "targetSha256": "8f156c4a495e525893369d51e1ef69d7fbd96eecb3a5ac5a112bef4caa4e2bb9"
     },
     {
       "sourcePath": "skills/ketchup-video/SKILL.md",
