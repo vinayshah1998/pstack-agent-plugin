@@ -23,7 +23,7 @@ Run three reviewers concurrently through the host's subagent capability:
 | Tooling | `code exploration` | `references/tooling-reviewer.md` |
 | Divergent analysis | `judgment and prose` | `references/divergent-reviewer.md` |
 
-Resolve each role through `setup-pstack`. Use `auto` when a mapping is absent. For `auto` or `inherit-parent`, omit explicit model selection. If the host rejects a configured identifier, report the unavailable mapping and use `auto`. Never guess a replacement identifier.
+Resolve each role through `setup-pstack`. Use `auto` when a mapping is absent. For `auto` or `inherit-parent`, omit explicit model selection. If the host rejects a configured identifier, report the unavailable mapping and use `auto`. Never guess a replacement identifier. Resolve independent effort and any independently available speed per `poteto-mode`, preserving the approved role and model-specific override.
 
 Configure tools and permissions to retain needed read-only evidence access and withhold file-write and external-write tools. A prose-only read-only label is not a security boundary. Reviewers return findings and never edit files.
 

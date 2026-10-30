@@ -63,14 +63,14 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a subagent on a different model family from the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+Before handing back, use an independent review context from a different model family when the host can verify and select it. Self-review is not a substitute. Preserve the approved `setup-pstack` role and independent effort overrides; use speed only when the host exposes it independently, per `poteto-mode`. When a supported constrained review interface hides model or effort, record them as unavailable and do not claim cross-family attribution. The reviewer reads the trail and explicit transcript/export or visible-session digest, then flags risks rather than redoing the work.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would otherwise miss on a casual skim.
 
-Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
+Every reply for a run that produced a trail ends with an "Attention" section. Name the reviewer's verified model when known and list each flag with specific evidence. When the interface hides its model, write "reviewer identity unavailable" and identify the supported independent review context instead of inventing a model or effort. If no independent review ran, state that gap. "No flags" requires a completed review and is never a substitute for reviewer attribution.
 
 ## Reviewing the trail
 

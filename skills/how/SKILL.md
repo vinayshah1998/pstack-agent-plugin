@@ -7,7 +7,7 @@ description: 'Use for "how does X work", code walkthroughs before changing somet
 
 Explore the codebase to answer "how does X work?" questions. Produce an architectural explanation for a senior engineer who is onboarding to the subsystem. Build a working mental model instead of annotating the source.
 
-Resolve each dispatch through `setup-pstack`. Use the configured `code exploration` role for explorers and the `explanation and synthesis` role for explainers. Use `auto` when a role is missing. For `auto` or `inherit-parent`, omit explicit model or agent selection. If a configured entry is unavailable, use a confirmed available agent or `auto` and record the fallback. Enforce no-write behavior through the agent's tools and permissions.
+Resolve each dispatch through `setup-pstack`. Use the configured `code exploration` role for explorers and the `explanation and synthesis` role for explainers. Use `auto` when a role is missing. For `auto` or `inherit-parent`, omit explicit model or agent selection. If a configured entry is unavailable, use a confirmed available agent or `auto` and record the fallback. Enforce no-write behavior through the agent's tools and permissions. Apply the approved independent effort and supported speed controls per the Subagents section of `poteto-mode`; never encode them in model IDs or alter an explicit role override.
 
 ## 1. Assess complexity
 

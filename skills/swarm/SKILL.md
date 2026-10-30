@@ -21,7 +21,7 @@ Create one task-list entry per phase:
 1. State the done predicate and the artifact or report the swarm must return.
 2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
 3. Set N from the user or derive it from the shape. N is total workers, not the host's concurrency limit.
-4. Choose the configured `swarm workers` role when available and `auto` otherwise. For `auto` or `inherit-parent`, omit an explicit model identifier so the host uses the parent model. If a configured identifier is unavailable, report it and use `auto`. Never guess a replacement model identifier. For a model or role race, name every arm up front.
+4. Choose the configured `swarm workers` role when available and `auto` otherwise. For `auto` or `inherit-parent`, omit an explicit model identifier so the host uses the parent model. If a configured identifier is unavailable, report it and use `auto`. Never guess a replacement model identifier. For a model or role race, name every arm up front. Apply approved effort and independently exposed speed through `poteto-mode` dispatch rules; never alter model IDs or explicit effort overrides.
 5. Give every writing worker a distinct worktree, branch, or temporary directory. When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method, including the sample count, what one sample is, and the order. The worker records both in its result.
 
 ## Fan out

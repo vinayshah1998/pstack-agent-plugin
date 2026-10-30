@@ -7,7 +7,7 @@ description: "Use for 'why does X work this way', 'why we picked Y', design rati
 
 Investigate the motivation and intent behind code. The companion `how` skill answers what the code does and how it works. `why` answers what forces led to its shape.
 
-Each dispatch below names a `setup-pstack` role. Use its configured model or named agent when available. If the role is missing, use `auto`. For `auto` or `inherit-parent`, omit explicit model or agent selection so the host uses the parent. If a configured entry is unavailable, use a confirmed available agent or `auto`, record the fallback, and update the role mapping separately.
+Each dispatch below names a `setup-pstack` role. Use its configured model or named agent when available. If the role is missing, use `auto`. For `auto` or `inherit-parent`, omit explicit model or agent selection so the host uses the parent. If a configured entry is unavailable, use a confirmed available agent or `auto`, record the fallback, and update the role mapping separately. Apply the approved independent effort and supported speed controls per `poteto-mode`, without suffix translation or changing an explicit role override.
 
 Configure each subagent's tools and permissions to keep the MCP access its evidence category requires while withholding file-write and external-write tools. A prose-only read-only label is not a security boundary.
 

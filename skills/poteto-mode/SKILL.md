@@ -25,6 +25,8 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 Remaining triggers:
 
+- Your first message on a task → state the user's goal, the problem being solved, and the smallest expected change in plain words without waiting for confirmation. If evidence rules out the requested change, show it and stop. Carry the goal into subagent briefs and PR motivation, and lead final reports with the result against that goal except for a fully specified one-line edit.
+
 - Nontrivial change, architecture decision, or "are we sure?" → the **how** skill.
 - About to `AskQuestion` on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle. Under a full-autonomy grant, decide a call the grant covers, act on it, and report it, with no reply word and no offer. Under the grant, apply a default for a call only the operator can make. Report the default with a full explanation, and say in plain words what the operator could tell you to do instead. The operator answers in their own words. Never give a shorthand token to type back. Gates the operator named and the Autonomy section's irreversible actions still need the operator.
 - Any code → name the data shape first, and choose its organizing structure per **principle-model-the-domain**.
@@ -53,7 +55,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Laziness Protocol.** Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading. Bias to deletion and the smallest change that solves the problem.
 - **Foundational Thinking.** Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
 - **Redesign from First Principles.** Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
-- **Attack the Premise.** Two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it.
+- **Attack the Premise.** Two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before writing another fix that assumes it.
 - **Subtract Before You Add.** Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
 - **Minimize Reader Load.** Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
 - **Outcome-Oriented Execution.** Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
@@ -73,10 +75,10 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 **Verification**
 
 - **Prove It Works.** After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
-- **Fix Root Causes.** Debugging. Trace each symptom to its root cause, reproduce first, ask why until you reach it.
+- **Fix Root Causes.** Debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
-- **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing, or keeping a test. Call the code the way its users do and assert the result against a literal expected value. If the test would still pass when every imported function returns `undefined`, rewrite the assertion or delete the test.
-- **Explain the Number** (**principle-explain-the-number**). Before you trust, report, or act on a measured speedup, regression, throughput, latency, or evaluation result, find what limits it and rule out a mismatched measurement.
+- **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing, or keeping a test. Assert what users can observe so the test fails when behavior breaks and keeps passing when only the internals change.
+- **Explain the Number** (**principle-explain-the-number**). Before measuring, and before trusting, reporting or acting on a measured speedup, regression, throughput, latency or eval result, state the decision the result would change, find the limiter and rule out measuring unrelated work.
 
 **Delegation**
 
@@ -101,7 +103,9 @@ Use the host's subagent capability for bounded delegation. Prefer a pstack-aware
 
 Use file pointers instead of inlined bulk context. Select models or named agents from the host role mapping written by `setup-pstack`. Use `auto` when no mapping exists. Feature and refactoring playbooks use the `feature and refactoring` role. Bug fixes use `bug fix`. Performance work uses `performance investigation`. Assign cross-cutting design, concurrency, subtle algorithm work, and prose to `judgment and prose`. Assign trivial mechanical edits to a fast code role. Role mappings override these defaults. Never pass model identifiers copied from another client. Enforce read-only work with agent permissions and tools, not prose.
 
-Nested background, cloud, and branch-base fields are optional host capabilities. On Kiro, run bounded in-session subagents and wait unless the user explicitly operates separate top-level cloud sessions.
+**Match dispatch controls to the job.** Start from the approved role, model and effort mapping. Apply its reasoning effort through the host's independent control, including explicit model-specific overrides. Adjust a level only when the mapping or user grant permits it. Do not rewrite model IDs or infer a speed or effort suffix. Use fast or standard speed only if the host exposes it independently and the selection is permitted. Otherwise retain the approved mapping and report the unavailable control. Do not retry rejected identifiers or weaken permissions to fill a panel. Use only confirmed host fallbacks and record every unavailable seat.
+
+Nested background, cloud, and branch-base fields are optional host capabilities. On Kiro, run bounded in-session subagents and wait unless the user explicitly operates separate top-level cloud sessions. A running worker can receive a bounded steer without requiring a client-specific foreground/background mode; do not block delivery of other reports to wait on an unsupported control.
 
 You own every subagent's work. Review the actual artifact and write your own summary. A second opinion uses an independent context and, when available, a different model.
 
@@ -148,7 +152,7 @@ A large or cross-cutting effort (a migration across many call sites, an ambitiou
 - **Autonomous run.** Driving one long task to a bounded completion predicate.
 - **Orchestrate.** Running a standing multi-day project with many stacked PRs and subagents. Work one agent can finish within the session budget belongs in Autonomous run.
 - **Autopilot-full.** Running independent PRs to merge with one owner per PR and independent verification.
-- **Autopilot-stack.** Building and verifying changes as one linear reviewed stack for the operator to land.
+- **Autopilot-stack.** Build and verify a queue with the Autopilot-full discipline, then hand it to the operator without merging. Stack a PR only on a PR it actually builds on; independent PRs need not form a linear stack.
 - **Session pickup.** Resuming work from an explicit transcript export, user-provided digest, or pushed branch.
 - **Pause safely.** Suspending work for later resume after an explicit pause, disconnection, host restart, or imminent compaction.
 - **Multi-phase or multi-PR plan.** Work that spans phases or stacked PRs. File: `playbooks/multi-phase-plan.md`.

@@ -15,7 +15,7 @@ Search the active client's project and user skill roots. On Kiro use `.kiro/skil
 
 ## 2. Acquire evidence safely
 
-Use only an explicit transcript path, supported export, or digest from the visible conversation. Never scan undocumented client storage or unrelated workspaces. If a transcript is available, partition it into independent time slices and look for repeated evidence about response style, autonomy, delegation, verification, code discipline, and process.
+Use only an explicit transcript path, supported export, or digest from the visible conversation. Never scan undocumented client storage or unrelated workspaces. If a transcript is available, partition it into independent time slices and look for repeated evidence about response style, autonomy, delegation, verification, code discipline, and process. When delegating slices, use the approved `setup-pstack` role and independent effort/speed controls through `poteto-mode`; do not invent model suffixes, change mappings or relax evidence permissions.
 
 For repeat runs, update the existing skill by default. Start fresh only when the user explicitly asks, after asking why. In update mode, mine evidence since the skill's last edit when source control can establish it, ask what changed or is missing rather than recreating the skill from zero, and preserve sections the user has not contradicted. Revise sections with new evidence and add sections only for genuinely new rules.
 
