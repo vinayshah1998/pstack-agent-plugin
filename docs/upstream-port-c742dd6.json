@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "state": "partial-port-not-accepted",
+  "state": "port-complete-awaiting-whole-review",
   "pinnedSourceCommit": "997ffc7fe26bdaa6478a14e7f5b8d5f9ed747102",
   "sourceCommit": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c",
   "sourceVersion": "0.15.36",
   "inventoryFingerprint": "a490fd37bcff79887c7beb8ed2a8e4e5b94e553c278b2cb3663c390c5569987f",
   "inventoryPathCount": 489,
-  "remainingUndispositioned": 7,
+  "remainingUndispositioned": 0,
   "paths": [
     {
       "sourcePath": "skills/principle-attack-the-premise/SKILL.md",
@@ -5084,6 +5084,68 @@
       "sourceGitBlob": "9559314668f6573e17db7c278d05f5776b235ebc",
       "sourceGitMode": "100644",
       "targetGitMode": "100644"
+    },
+    {
+      "sourcePath": ".cursor-plugin/plugin.json",
+      "targetPath": ".cursor-plugin/plugin.json",
+      "disposition": "skip",
+      "reason": "Exclude the complete Cursor-only manifest, registration fields, logo/category/tags and client agents. Its 0.15.36 release value remains a proposal until whole-port review; no Cursor manifest or same-name Power is installed.",
+      "unit": "final-entrypoints-and-metadata",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "README.md",
+      "targetPath": "README.md",
+      "disposition": "adapt",
+      "reason": "Port new catch-up/video/formal/statechart entrypoints and dependency-only stack/verified-evidence semantics into the fork guide. Retain Kiro installation and runtime mapping, explicit same-name collision boundaries, no Claude/Cursor capability claims and no model-default changes.",
+      "unit": "final-entrypoints-and-metadata",
+      "targetSha256": "961a80a4056596eb08ae94d5e06d6ab6a3846f3faa215c3829edc0227fd76d19"
+    },
+    {
+      "sourcePath": "agents/poteto-agent.md",
+      "targetPath": "agents/poteto-agent.md",
+      "disposition": "adapt",
+      "reason": "Extract exact parent-path-first skill loading into the existing shipped Kiro template prompt. Reject Cursor private-cache/highest-version selection as Kiro discovery. Keep the Cursor agent file absent and preserve every identity/tool/permission/include/allowedTools field; active profiles are not changed.",
+      "unit": "final-entrypoints-and-metadata",
+      "targetSha256": null,
+      "supportingTargets": [
+        {
+          "targetPath": "dev.kiro/agents/pstack-poteto.json",
+          "targetSha256": "9591b2c54788e68cbbb892b4a512babc657ea090db0bd0aff0a5de704342814f"
+        }
+      ]
+    },
+    {
+      "sourcePath": "plugin.json",
+      "targetPath": "plugin.json",
+      "disposition": "adapt",
+      "reason": "Keep the valid Agent Plugins1.0 portable manifest, fork homepage/repository and dev.kiro extension. The only source delta is a release bump; retain 0.15.21 until all path review and whole independent review authorize provenance/release acceptance. No unsupported client field is imported.",
+      "unit": "final-entrypoints-and-metadata",
+      "targetSha256": "9bec9468a8b3dad52703ab2646eac99dbeb77d584a7b94c46d2f236ba0bd1f6c"
+    },
+    {
+      "sourcePath": "skills/ketchup-video/SKILL.md",
+      "targetPath": "skills/ketchup-video/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Port evidence-driven connected slides, subtitling, word-based holds and rendered-frame verification. Use authorized local scratch and available renderer/delivery only, with explicit missing-capability/failure reporting and no implicit installs, uploads or expanded audience.",
+      "unit": "final-entrypoints-and-metadata",
+      "targetSha256": "bf4410c71153e5ce1327aec407c8193000c827aa868aadd0260ebba97ec48780"
+    },
+    {
+      "sourcePath": "skills/ketchup/SKILL.md",
+      "targetPath": "skills/ketchup/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Port change-first concise evidence and complete item-specific decisions, meaningful small visuals and unknown facts. Retain scoped read-only collection, active user reply requirements, actual Kiro visualization availability and no publication authority.",
+      "unit": "final-entrypoints-and-metadata",
+      "targetSha256": "fdfdb87cae59c774497bf602d76f513c7ee57e054c5b3e5e007cf05c47d28511"
+    },
+    {
+      "sourcePath": "skills/make-bot-ui/SKILL.md",
+      "targetPath": "skills/make-bot-ui/SKILL.md",
+      "disposition": "adapt",
+      "reason": "The upstream delta normalizes the already portable name. Keep existing Kiro external-runner/event contract and strengthen security-first loopback, real credential verification and anonymous denial, secrets/delivery/recipient boundaries. Exclude Cursor Routine/private credential/Tailscale installer/open-bind instructions; no endpoint or permission change is executed.",
+      "unit": "final-entrypoints-and-metadata",
+      "targetSha256": "f4e1001609a889be42448aa3567f29b6a6e2f9cc67107c5369bb3e9a0ba148f0"
     }
   ]
 }
