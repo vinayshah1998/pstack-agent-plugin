@@ -53,8 +53,17 @@ git rev-parse --verify --quiet "$base^{commit}" >/dev/null 2>&1 || { echo "error
 
 prs=$(mktemp)
 trap 'rm -f "$prs"' EXIT INT TERM
-gh pr list --author "@me" --state all --limit 1000 \
-  --json number,state,headRefName 2>/dev/null > "$prs" || echo "[]" > "$prs"
+if [ "$have_jq" = true ]; then
+  if command -v origin >/dev/null 2>&1 \
+    && raw=$(origin pr list --author "@me" --state all --limit 1000 \
+      --json number,status,headRef 2>/dev/null); then
+    printf '%s' "$raw" | jq '[.[] | {number, state: .status, head: .headRef}]' > "$prs" 2>/dev/null
+  elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
+    --json number,state,headRefName 2>/dev/null); then
+    printf '%s' "$raw" | jq '[.[] | {number, state: (.state | ascii_downcase), head: .headRefName}]' > "$prs" 2>/dev/null
+  fi
+fi
+[ -s "$prs" ] || echo "[]" > "$prs"
 
 transcripts="${PSTACK_TRANSCRIPTS_DIR:-}"
 if [ -n "$transcripts" ] && ! command -v rg >/dev/null 2>&1; then
@@ -63,12 +72,16 @@ if [ -n "$transcripts" ] && ! command -v rg >/dev/null 2>&1; then
 fi
 now=$(date +%s)
 
-file_mtime() {
-  stat -f '%m' "$1" 2>/dev/null || stat -c '%Y' "$1" 2>/dev/null
-}
+if stat -c %Y / >/dev/null 2>&1; then
+  mtime_args=(-c '%Y')
+  format_day() { date -d "@$1" '+%Y-%m-%d'; }
+else
+  mtime_args=(-f '%m')
+  format_day() { date -r "$1" '+%Y-%m-%d'; }
+fi
 
-format_day() {
-  date -r "$1" '+%Y-%m-%d' 2>/dev/null || date -d "@$1" '+%Y-%m-%d' 2>/dev/null
+file_mtime() {
+  stat "${mtime_args[@]}" "$1" 2>/dev/null
 }
 
 echo "# base: $base"
@@ -109,7 +122,7 @@ git worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r wt
   pr="-"
   if [ "$have_jq" = true ] && [ -n "$branch" ]; then
     pr=$(jq -r --arg b "$branch" \
-      '.[] | select(.headRefName==$b) | "#\(.number)/\(.state)"' "$prs" 2>/dev/null | head -1)
+      '.[] | select(.head==$b) | "#\(.number)/\(.state)"' "$prs" 2>/dev/null | head -1)
     [ -z "$pr" ] && pr="-"
   fi
 
@@ -121,7 +134,7 @@ git worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r wt
       if [ -n "$timestamp" ] && [ "$timestamp" -gt "$last_ts" ] 2>/dev/null; then
         last_ts=$timestamp
       fi
-    done < <(rg -l -0 -e "${wt}/" -e "${wt}\"" "$transcripts" 2>/dev/null)
+    done < <(rg -F -l -0 -e "${wt}/" -e "${wt}\"" "$transcripts" 2>/dev/null)
     if [ "$last_ts" -gt 0 ] 2>/dev/null; then
       last=$(format_day "$last_ts")
     fi
@@ -132,7 +145,7 @@ git worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r wt
     wip:*) bucket=hold-wip ;;
     *)
       case "$pr" in
-        *OPEN*) bucket=hold-open-pr ;;
+        */open|*/draft) bucket=hold-open-pr ;;
         *)
           if [ "$recent" = yes ]; then bucket=verify-recent-chat
           elif [ "$merged" = YES ] || [ "$pr" != "-" ]; then bucket=safe
