@@ -39,7 +39,8 @@ Representative skills include:
 - `poteto-help` for installation, setup, and choosing the right skill or playbook.
 - `ketchup` for an evidence-backed plain-language catch-up and complete decision brief.
 - `ketchup-video` for the same catch-up as locally rendered subtitled slides when an authorized renderer and media channel are available.
-- `why` for evidence-backed design history.
+- `why` for evidence-backed design history, answered from the commit and review record.
+- `reframe` for learning the expert words for what you are building before you ask an agent for it.
 - `architect` and `arena` for competing designs.
 - `swarm` for partitioned parallel work.
 - `interrogate` for adversarial review.
@@ -47,9 +48,10 @@ Representative skills include:
 - `benchmark-checklist` and `principle-explain-the-number` for validating measured performance results.
 - `correct` for turning repeated agent mistakes into architecture, type, lint, CI, or test enforcement.
 - `create-formal-verification-skill` and `maintain-formal-verification-skill` for bounded, code-linked properties and verification drift.
-- `statechart` for TLA+ rule checks, Mermaid state graphs, and shortest bug paths. Its optional dependencies and runtime outputs stay in authorized scratch; missing tools do not trigger an implicit installation.
+- `statechart` for TLA+ rule checks or Lean 4 proof gaps, Mermaid graphs, and shortest bug paths. Its optional dependencies and runtime outputs stay in authorized scratch; missing tools do not trigger an implicit installation.
 - `make-bot-ui` for a bounded authenticated event UI using an actually configured external runner, with private-by-default exposure and explicit delivery proof.
 - `technical-writing` and `unslop` for prose.
+- `no-prose` for replacing enforceable agent-facing prose with code, types, lints or tests and pruning the rest by blinded ablation.
 - `comment-sicko` for independent comment review.
 - `triage-issue-reports` and `reproduce-and-fix-issues` for the portable Benny workflow contracts.
 - `sync-pstack-upstream` for reviewing and porting parent changes without overwriting portable or Kiro adaptations.

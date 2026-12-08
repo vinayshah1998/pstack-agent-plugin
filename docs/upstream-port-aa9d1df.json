@@ -1,0 +1,1682 @@
+{
+  "schemaVersion": 1,
+  "state": "accepted-reviewed-source",
+  "pinnedSourceCommit": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c",
+  "sourceCommit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+  "sourceVersion": "0.15.51",
+  "inventoryFingerprint": "ed4124ec5d130825dc436db02ad172233f5d85cdb44e1dad31b6989e971f3b64",
+  "inventoryPathCount": 206,
+  "remainingUndispositioned": 0,
+  "paths": [
+    {
+      "sourcePath": ".cursor-plugin/plugin.json",
+      "targetPath": ".cursor-plugin/plugin.json",
+      "disposition": "skip",
+      "reason": "Cursor-only manifest; its only change is the 0.15.36 -> 0.15.51 version bump, mirrored through the portable plugin.json.",
+      "unit": "client-metadata",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "agents/comment-sicko.md",
+      "targetPath": "agents/comment-sicko.md",
+      "disposition": "adapt",
+      "reason": "Ported into skills/comment-sicko/SKILL.md (loaded by the Kiro pstack-comment-sicko profile): trace the named symbol or call and use `why`, no longer invoking `how`. The Cursor agent file itself stays absent.",
+      "unit": "client-agents",
+      "supportingTargets": [
+        {
+          "path": "skills/comment-sicko/SKILL.md",
+          "sha256": "d356a41764f5ad6fa2d0f7d810f503bca66e617c3a428c6adea8ee9c94054b3f"
+        }
+      ],
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "agents/poteto-agent.md",
+      "targetPath": "agents/poteto-agent.md",
+      "disposition": "skip",
+      "reason": "Only adds a Cursor model slug (model: claude-opus-5-5-xhigh-fast). Kiro templates route through the approved setup-pstack role map; no slug is copied.",
+      "unit": "client-agents",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "automations/benny/FOR_AGENTS.md",
+      "targetPath": "automations/benny/FOR_AGENTS.md",
+      "disposition": "skip",
+      "reason": "Cursor automation runtime notes (TodoWrite row, Agent model/effort slug mapping for Claude Code). The fork keeps Benny as portable skills without this client file.",
+      "unit": "client-automations",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "automations/benny/skills/reproduce-and-fix-issues/SKILL.md",
+      "targetPath": "automations/benny/skills/reproduce-and-fix-issues/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported into skills/reproduce-and-fix-issues/SKILL.md: trace the action through the repository, use `why` for history, form competing hypotheses.",
+      "unit": "client-automations",
+      "supportingTargets": [
+        {
+          "path": "skills/reproduce-and-fix-issues/SKILL.md",
+          "sha256": "2761af98575494d841e7c383540d1bfb2f784892709ae66a0134e07970e3eecb"
+        }
+      ],
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "automations/benny/skills/setup-benny/SKILL.md",
+      "targetPath": "automations/benny/skills/setup-benny/SKILL.md",
+      "disposition": "skip",
+      "reason": "Drops `how` from the Cursor .cursor/settings.json dependency list. The fork has no setup-benny skill (Cursor automation registration stays out of the portable core).",
+      "unit": "client-automations",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "automations/benny/skills/triage-issue-reports/SKILL.md",
+      "targetPath": "automations/benny/skills/triage-issue-reports/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported into skills/triage-issue-reports/SKILL.md: trace the code path directly and use `why` for regression history, no longer invoking `how`.",
+      "unit": "client-automations",
+      "supportingTargets": [
+        {
+          "path": "skills/triage-issue-reports/SKILL.md",
+          "sha256": "f9c3e960efe4932e2bdc31e7de156f59e523b661bc6438630812ec15e6b4aa46"
+        }
+      ],
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "docs/guide/01-setup.md",
+      "targetPath": "docs/guide/01-setup.md",
+      "disposition": "adapt",
+      "reason": "Ported the no-role-above-xhigh, medium/small step-down and 'rerun replaces recognized old defaults' wording. Dropped upstream's Opus 5.5/Fable 5.2 default-model sentences per the no-named-models rule and kept the Kiro reasoning-effort framing.",
+      "unit": "resolver-A",
+      "targetSha256": "d93941c30dfa6e35cb22f53e7d553ec3032c524309ec1751c09400dbbaa1a328"
+    },
+    {
+      "sourcePath": "docs/guide/02-poteto-mode.md",
+      "targetPath": "docs/guide/02-poteto-mode.md",
+      "disposition": "port",
+      "reason": "Took upstream's playbook list with orchestration removed (22 playbooks), and its expanded in-your-own-words and sharpen text plus the new /reframe section. None of it is Cursor-specific.",
+      "unit": "resolver-C",
+      "targetSha256": "ac2f3f059e2560d2013ca8c8ffd5c3a5f45739349d26b6fe6c08e1d93a168b7f"
+    },
+    {
+      "sourcePath": "docs/guide/03-understand.md",
+      "targetPath": "docs/guide/03-understand.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "docs",
+      "targetSha256": "8de0599089d098afa979dffd87e04b6f440f9550b3d92461db17cf3af394d3ec"
+    },
+    {
+      "sourcePath": "docs/guide/04-design.md",
+      "targetPath": "docs/guide/04-design.md",
+      "disposition": "adapt",
+      "reason": "Took upstream's 'different model vendor' arena wording. Kept the fork's Kiro points: read-only enforced by tools and permissions, and the judge skipped when its vendor can't be confirmed.",
+      "unit": "resolver-C",
+      "targetSha256": "eda2330091f76419d9afb334d4fa592874a9c72bf74c9761187e51ad1006f2d5"
+    },
+    {
+      "sourcePath": "docs/guide/05-build-and-clean.md",
+      "targetPath": "docs/guide/05-build-and-clean.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "docs",
+      "targetSha256": "53d10ee29e3b7a4cc49dc8d429471e32c591657da6beb0a6c3dd0df89553d4e3"
+    },
+    {
+      "sourcePath": "docs/guide/06-verify-and-ship.md",
+      "targetPath": "docs/guide/06-verify-and-ship.md",
+      "disposition": "adapt",
+      "reason": "Statechart: took upstream's text with the new Lean 4 sentence and kept the fork's 'report the gap when tools are unavailable'. Babysit: took upstream's no-rebase/no-force-push rule and kept the fork's 'push only when publication is authorized'.",
+      "unit": "resolver-C",
+      "targetSha256": "0a5640552c6a5412aaf30c3f0e3e1792ff504a1e16b03863b0061bd9d61c2e39"
+    },
+    {
+      "sourcePath": "docs/guide/07-overnight.md",
+      "targetPath": "docs/guide/07-overnight.md",
+      "disposition": "adapt",
+      "reason": "Followed upstream's removal of Orchestrate: whole programs now route to /figure-it-out. Replaced the Cursor Project paragraph with the fork's coordinator-session wording, adding upstream's worker.md sentence and the coordinator-doesn't-write-code point.",
+      "unit": "resolver-C",
+      "targetSha256": "2f83f38d5cd330d86edca1123f23be41bc82e7bf025889f8273c9fd1f6fc44a9"
+    },
+    {
+      "sourcePath": "docs/guide/09-make-it-yours.md",
+      "targetPath": "docs/guide/09-make-it-yours.md",
+      "disposition": "adapt",
+      "reason": "Took upstream's intro sentence adding prose pruning and the new /no-prose section. Rewrote its scope list from .cursor/rules/** and .cursor/skills/** to .kiro/steering/** and .kiro/skills/**, matching the fork's no-prose skill.",
+      "unit": "resolver-A",
+      "targetSha256": "5708e67de17b4e5c80d0524e74debcbd0b208fb7bca8ab47665991ea876ccb69"
+    },
+    {
+      "sourcePath": "docs/guide/10-recipes-and-pitfalls.md",
+      "targetPath": "docs/guide/10-recipes-and-pitfalls.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "docs",
+      "targetSha256": "6e70d49b707ae9d4c9d99135104232c116618424848ba086015828ede557aa06"
+    },
+    {
+      "sourcePath": "docs/harness/claude-code.md",
+      "targetPath": "docs/harness/claude-code.md",
+      "disposition": "skip",
+      "reason": "Upstream-generated Claude Code adapter; Kiro keeps its own adapter, as in the previous port.",
+      "unit": "client-harness",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "plugin.json",
+      "targetPath": "plugin.json",
+      "disposition": "adapt",
+      "reason": "Mirror the parent 0.15.51 version in the Agent Plugins 1.0 manifest; keep fork homepage/repository and the dev.kiro extension.",
+      "unit": "client-metadata",
+      "targetSha256": "fa7e0514ec6e6e8e4ee12c4aede897765a32b56dc16428fc23b9cfd0526cf8e8"
+    },
+    {
+      "sourcePath": "README.md",
+      "targetPath": "README.md",
+      "disposition": "adapt",
+      "reason": "Port the new /reframe and /no-prose entries, the record-first /why description and Lean 4 statechart scope into the fork README; keep Kiro install, collision and runtime-mapping text. Playbook count/table is not carried by the fork README.",
+      "unit": "docs",
+      "targetSha256": "63f806d3b6cf8318b2cfe61cda271ab8a73193604833faa13214d438da8b65fb"
+    },
+    {
+      "sourcePath": "skills/architect/references/design-red-flags.md",
+      "targetPath": "skills/architect/references/design-red-flags.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/architect",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/architect/references/rationale-template.md",
+      "targetPath": "skills/architect/references/rationale-template.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/architect",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/architect/references/runner-prompt.md",
+      "targetPath": "skills/architect/references/runner-prompt.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/architect",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/architect/SKILL.md",
+      "targetPath": "skills/architect/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Took upstream's fold of the phased skill and its references into a two-paragraph skill that runs arena for large or contested designs. Kept the Kiro `architecture candidates` setup-pstack role with an `auto` fallback, and left out the `disable-model-invocation` frontmatter.",
+      "unit": "resolver-D1",
+      "targetSha256": "01e30edd9e72ba78f36f76879254a7df5c8595db2981776993c7b5c67beb3599"
+    },
+    {
+      "sourcePath": "skills/arena/SKILL.md",
+      "targetPath": "skills/arena/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's shorter rubric wording, the keep-two-runners rule, the parent-family judge check, and the poteto-mode reasoning-level line. Runner and judge selection still uses the `arena candidates and judge` role from .kiro/steering/pstack-models.md with no model slugs, judges get read-only tools, and candidate output goes under $KIROCREW_SCRATCH instead of /tmp.",
+      "unit": "resolver-D1",
+      "targetSha256": "2d72e31d5b61dc610e96717491e5602f065edf698900b3f3cc5b2334fa08c8f8"
+    },
+    {
+      "sourcePath": "skills/automate-me/SKILL.md",
+      "targetPath": "skills/automate-me/SKILL.md",
+      "disposition": "adapt",
+      "reason": "The upstream mining paragraph collided with the fork's question section. Its new intent (the slice-sizing example and the poteto-mode reasoning-level line) went into the fork's evidence section. The fork's explicit-transcript-only rule and role mapping are unchanged.",
+      "unit": "resolver-D1",
+      "targetSha256": "210452a4181b4bc29f209635c5d150ca6828b672d044ef75ed113f7e4f0d4262"
+    },
+    {
+      "sourcePath": "skills/benchmark-checklist/SKILL.md",
+      "targetPath": "skills/benchmark-checklist/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/benchmark-checklist",
+      "targetSha256": "90fac160b767743c04a31e031f2831865580685bcdfb8d23c928b199d3b0edb9"
+    },
+    {
+      "sourcePath": "skills/blast-radius/SKILL.md",
+      "targetPath": "skills/blast-radius/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/blast-radius",
+      "targetSha256": "5fc391863ad1dc9074e098d5268e642f73b4afc2f886c0ac5bf6480ad29b5175"
+    },
+    {
+      "sourcePath": "skills/figure-it-out/SKILL.md",
+      "targetPath": "skills/figure-it-out/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Swapped the effort/speed wording for upstream's poteto-mode reasoning-level line and dropped the speed-control text. Models still come from the approved setup-pstack role mapping.",
+      "unit": "resolver-D1",
+      "targetSha256": "e7f480dcd135d8b3980dd4428c271ce8ffa012f578184b7be8eb5d16501d508c"
+    },
+    {
+      "sourcePath": "skills/how/references/explainer-prompt.md",
+      "targetPath": "skills/how/references/explainer-prompt.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/how",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/how/references/explorer-prompt.md",
+      "targetPath": "skills/how/references/explorer-prompt.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/how",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/how/SKILL.md",
+      "targetPath": "skills/how/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Took upstream's switch to one subagent that explores and explains, with its brief written inline, so the deleted references are no longer cited. The Task/generalPurpose/readonly call became Kiro subagent dispatch on the `explanation and synthesis` role with an `auto` fallback, read-only enforced through tools and permissions, and the poteto-mode reasoning-level line (added per the fork routing rule, not present upstream).",
+      "unit": "resolver-D1",
+      "targetSha256": "9ec5075cf2ffb413878cd0a721e43bcf2eddd517ec1cd368f8491c43c09b67e1"
+    },
+    {
+      "sourcePath": "skills/no-comments/SKILL.md",
+      "targetPath": "skills/no-comments/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's removal of the speed control, its reasoning-level line, and 'trace its symbol or use why' in place of 'how or why'. Kept routing through the read-only `pstack-comment-sicko` Kiro profile, with read-only enforced through the agent's permissions.",
+      "unit": "resolver-D1",
+      "targetSha256": "92037734f7b8a85ea62170e5c5f807a5706ecdacdc167dcfc76adc18da2b8bf9"
+    },
+    {
+      "sourcePath": "skills/no-prose/SKILL.md",
+      "targetPath": "skills/no-prose/SKILL.md",
+      "disposition": "adapt",
+      "reason": "New skill ported; dropped Cursor-only disable-model-invocation frontmatter and mapped .cursor/rules|skills inventory paths to .kiro/steering and .kiro/skills.",
+      "unit": "new-skills",
+      "targetSha256": "866132e567e0a80cb30c43584ee3762c53ea3c7e3673968bf9f70d0b1f8e08e9"
+    },
+    {
+      "sourcePath": "skills/poteto-help/references/recipes.md",
+      "targetPath": "skills/poteto-help/references/recipes.md",
+      "disposition": "port",
+      "reason": "Added upstream's /reframe and /no-prose recipes. The fork's interrogate 'actual command proof' wording and formal-verification line stay as they were.",
+      "unit": "resolver-D1",
+      "targetSha256": "e00c29847bf121dc0fceef6135d87e6822367b83715284812f2f548d0a5f92ef"
+    },
+    {
+      "sourcePath": "skills/poteto-help/SKILL.md",
+      "targetPath": "skills/poteto-help/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported the /reframe and /no-prose table rows, the /no-prose close call, the new /statechart row (TLA+ or Lean 4), and upstream's deletions (the architect checkpoint, the Orchestrate playbook line, 'and when it applies', the skip: note). Kept the fork's Kiro paragraph in place of the Cursor/Claude Code install text, the Kiro fallbacks for cursor-team-kit and /loop, 'another host skill', and the external-agent make-bot-ui row.",
+      "unit": "resolver-D1",
+      "targetSha256": "aa67aab619782c47e9b3715ca183af010bbb032f8be5ff44bf76d295f5384f29"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/autonomous-run.md",
+      "targetPath": "skills/poteto-mode/playbooks/autonomous-run.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's drop of fast/standard speed and the reasoning-level sentence; removed the fork's speed/effort preamble. Kept the Kiro rule that there is no built-in loop: one configured watcher, else bounded current-session work with the limit reported.",
+      "unit": "resolver-B",
+      "targetSha256": "a43e46467dbcf3a4e5bf87ed71cc659f2313edb74845c08df56c3dd711919e53"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/autopilot-full.md",
+      "targetPath": "skills/poteto-mode/playbooks/autopilot-full.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's new rule that an owner rebases its own branch where babysit says to report a rebase, plus the reasoning-level sentence. Kept Kiro owners (setup-pstack role map, host-enforced permissions) instead of Cursor cloud agents, and routed the push through the fork's pinned-lease rules instead of a bare --force-with-lease.",
+      "unit": "resolver-B",
+      "targetSha256": "3e0797b95b75d6534baade5b209e500fd57737363aa5f948d001d968b8d3fae4"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/autopilot-stack.md",
+      "targetPath": "skills/poteto-mode/playbooks/autopilot-stack.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's change to cite playbooks/opening-a-pr.md without the removed **Size and stacks** section. Kept the fork's fuller stack, restack-ownership and no-merge rules.",
+      "unit": "resolver-B",
+      "targetSha256": "f3cb8a82cd6b34173a15797b5b3c9a7ebd2f2316b37f1c907a85b8333909f6dd"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/babysit.md",
+      "targetPath": "skills/poteto-mode/playbooks/babysit.md",
+      "disposition": "adapt",
+      "reason": "Took upstream's rewrite into six short bullets (mode, forge/watcher, no topology changes, order, Bugbot triage, no merge authority). Added one Kiro runtime bullet: no built-in loop, so drive polls in bounded session work or one configured monitor and reports the time limit.",
+      "unit": "resolver-B",
+      "targetSha256": "f549e7980cf84f815e2918708bc0e7c870d0453785e0fedf6a54ed1e951d5842"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/bug-fix.md",
+      "targetPath": "skills/poteto-mode/playbooks/bug-fix.md",
+      "disposition": "adapt",
+      "reason": "Ported the reasoning-level sentence (speed dropped), 'a trace of the affected subsystem', and the step-3 fan-out rewording. Kept the project verification skill instead of the control skill, bounded session work instead of /loop, and the setup-pstack bug fix role instead of a model slug.",
+      "unit": "resolver-B",
+      "targetSha256": "500eb48b6926acc109f0de250d2ebdae7ac9464a51e1568ef7b09c7b589113ce"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/eval.md",
+      "targetPath": "skills/poteto-mode/playbooks/eval.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's scale-to-change line, organic prompts with pilot, k>=2 trials, deterministic-first grading, contamination checks, and ITT reporting. Kept the fork's transcript rule (supplied export or supported reader, never undocumented Kiro stores) and the setup-pstack arena role. The medium-fast dispatcher slug became 'a low reasoning level'.",
+      "unit": "resolver-B",
+      "targetSha256": "e2101f8c38e753bcecc05e1f7a752f68e7bf9be34560a43000f7f1a64171e331"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/feature.md",
+      "targetPath": "skills/poteto-mode/playbooks/feature.md",
+      "disposition": "adapt",
+      "reason": "Ported the reasoning-level sentence and the removal of 'Comments per **Comments**'. Kept the setup-pstack feature and refactoring role instead of the model slug, and removed the fork's speed preamble, which upstream dropped.",
+      "unit": "resolver-B",
+      "targetSha256": "689f57bca4228969e3873cae0b7eb4836e8b7dfd795ad37a9a98c908c892df36"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/hillclimb.md",
+      "targetPath": "skills/poteto-mode/playbooks/hillclimb.md",
+      "disposition": "adapt",
+      "reason": "Ported the reasoning-level sentence. Kept the setup-pstack performance investigation role instead of the hillclimb model slug, and removed the fork's speed/effort preamble.",
+      "unit": "resolver-B",
+      "targetSha256": "f3fca6a168cc857a03a80f2a1146c7ba4304893627f36736d1bb11e9c58e1b85"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/investigation.md",
+      "targetPath": "skills/poteto-mode/playbooks/investigation.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/poteto-mode",
+      "targetSha256": "1009fdb6596a9c06cb93e224ec86bfb60226f2c603474c968a4f2c2983e96a69"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/multi-phase-plan.md",
+      "targetPath": "skills/poteto-mode/playbooks/multi-phase-plan.md",
+      "disposition": "adapt",
+      "reason": "Took upstream's five-step rewrite, which drops the skeleton, the check-plan script and the orchestrate.md reference. Kept the fork's Kiro safety rule that a plan cannot grant publication, history rewrites, protected-setting edits, or approval bypasses.",
+      "unit": "resolver-B",
+      "targetSha256": "5c0a7ff31a9046a316f5dcd0c3880f968b03a2d6f95805f16178546a096a240f"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/opening-a-pr.md",
+      "targetPath": "skills/poteto-mode/playbooks/opening-a-pr.md",
+      "disposition": "adapt",
+      "reason": "Took upstream's three-paragraph rewrite. Replaced the cursor-team-kit /deslop with '/deslop when the host provides it, else review tools'. Kept the Kiro safety points in short form: exclusive worktree, never discard others' work, no published-history rewrite without authorization, opening a PR grants no merge or publication authority.",
+      "unit": "resolver-B",
+      "targetSha256": "9ac029fe052f5d9b7f16436bbb5f7f7a7ee93b1405aed79395b8b292617baa85"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/orchestrate.md",
+      "targetPath": "skills/poteto-mode/playbooks/orchestrate.md",
+      "disposition": "port",
+      "reason": "Upstream removed the orchestrate playbook; the fork adaptation is deleted with it and poteto-mode/guide references were removed (07-overnight now routes to figure-it-out).",
+      "unit": "poteto-mode-playbooks",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/perf-issue.md",
+      "targetPath": "skills/poteto-mode/playbooks/perf-issue.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's per-subagent reasoning-level sentence, pointing at poteto-mode's Subagents section. Kept the fork's `performance investigation` setup-pstack role in place of the default model slug. The superseded fork model/effort/speed preamble was removed, as upstream dropped speed selection; routing now follows the poteto-mode Subagents section.",
+      "unit": "resolver-C",
+      "targetSha256": "1289c05110e4d528d2ddd32746742dca434b8bb87df4f88420ce9c35a219449c"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/refactoring.md",
+      "targetPath": "skills/poteto-mode/playbooks/refactoring.md",
+      "disposition": "adapt",
+      "reason": "Ported the reasoning-level sentence. Kept the `feature and refactoring` role in place of the model slug, and 'an available project verification skill' in place of 'control skill'. The superseded fork model/effort/speed preamble was removed, as upstream dropped speed selection; routing now follows the poteto-mode Subagents section.",
+      "unit": "resolver-C",
+      "targetSha256": "77f63c6208a78aa9acff0216eca095a9e462b88096aa57c2966c5802e463d754"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/runtime-forensics.md",
+      "targetPath": "skills/poteto-mode/playbooks/runtime-forensics.md",
+      "disposition": "adapt",
+      "reason": "Ported the reasoning-level sentence, with the poteto-mode skill named so the Kiro dispatch rule applies. The superseded fork model/effort/speed preamble was removed, as upstream dropped speed selection; routing now follows the poteto-mode Subagents section.",
+      "unit": "resolver-C",
+      "targetSha256": "1187e881f744a659f66ddcecf1a58cd2ebf52e596e2b8064a047c7cf99050efd"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/session-pickup.md",
+      "targetPath": "skills/poteto-mode/playbooks/session-pickup.md",
+      "disposition": "adapt",
+      "reason": "Ported the reasoning-level sentence (upstream dropped 'fast or standard speed'). Kept the fork's authorized-trail rule: no undocumented transcript stores and no `~/.cursor` paths. The superseded fork model/effort/speed preamble was removed, as upstream dropped speed selection; routing now follows the poteto-mode Subagents section.",
+      "unit": "resolver-C",
+      "targetSha256": "bccf7793359ca21b71f0a11ce1c4c769b32da4c1e104921816dcc0fa8a4b6ed7"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/shipping.md",
+      "targetPath": "skills/poteto-mode/playbooks/shipping.md",
+      "disposition": "adapt",
+      "reason": "Kept the fork's Kiro shipping steps and dropped upstream's Cursor version (cloud agents, control-ui, /loop). Ported the step 5 change: the watcher command, plus passing the run's PRs bottom-to-top in --stack-prs and the same list on every restart.",
+      "unit": "resolver-C",
+      "targetSha256": "0382b2ba35669b171a2afed5c3b2df99a004cd8982066059fc0cf35265906442"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/trace-forensics.md",
+      "targetPath": "skills/poteto-mode/playbooks/trace-forensics.md",
+      "disposition": "adapt",
+      "reason": "Ported the reasoning-level sentence, with the poteto-mode skill named. The superseded fork model/effort/speed preamble was removed, as upstream dropped speed selection; routing now follows the poteto-mode Subagents section.",
+      "unit": "resolver-C",
+      "targetSha256": "2d4ff2764850b83836caffa77c2a2eb029bcd98517fe09ad46f88969a1419329"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/playbooks/worktree-cleanup.md",
+      "targetPath": "skills/poteto-mode/playbooks/worktree-cleanup.md",
+      "disposition": "adapt",
+      "reason": "Ported the reasoning-level sentence (upstream dropped the fast/standard speed clause). Kept the fork's in-scope transcript-evidence and permission-enforced-reader rules. The superseded fork model/effort/speed preamble was removed, as upstream dropped speed selection; routing now follows the poteto-mode Subagents section.",
+      "unit": "resolver-C",
+      "targetSha256": "cc037102e671eea3863190fbf5ffcbce2c72defce3a9b5b2d26dd759e24443c1"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/scripts/check-plan.mjs",
+      "targetPath": "skills/poteto-mode/scripts/check-plan.mjs",
+      "disposition": "port",
+      "reason": "Upstream removed the plan checker; multi-phase-plan no longer runs it, so the fork adaptation is deleted.",
+      "unit": "poteto-mode-scripts",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/poteto-mode/scripts/check-plan.test.ts",
+      "targetPath": "skills/poteto-mode/scripts/check-plan.test.ts",
+      "disposition": "port",
+      "reason": "Removed with check-plan.mjs; package.json test script no longer lists it.",
+      "unit": "poteto-mode-scripts",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/poteto-mode/scripts/package.json",
+      "targetPath": "skills/poteto-mode/scripts/package.json",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/poteto-mode",
+      "targetSha256": "adcb23f323e22c5ea0da3c5430de36fa564c93673da9e58ec2c4b6a8b885250f"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/SKILL.md",
+      "targetPath": "skills/poteto-mode/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's shortened trigger list (incl. the new worker.md kickoff line), the compressed Subagents rules (per-job reasoning level, xhigh cap, verification on swarm workers, reject-then-fallback chain) and the one-line Playbooks list. Kept Kiro wording: .kiro/steering/pstack-models.md role map, independent reasoning_effort with explicit overrides left unadjusted, no Cursor slugs/Task/run_in_background/cursor-team-kit, project quality gates and project verification skill instead of deslop/control-*.",
+      "unit": "resolver-A",
+      "targetSha256": "05d079c35030630d908ac827c17d9639e3e3fd2a10716478299e74c81c0d92be"
+    },
+    {
+      "sourcePath": "skills/poteto-mode/worker.md",
+      "targetPath": "skills/poteto-mode/worker.md",
+      "disposition": "adapt",
+      "reason": "New worker kickoff file ported; its stop list adds production, credential/permission and public-publication pauses, and it states that pushes, PRs and external writes still need operator authorization (opening PRs only when authorized), matching the Kiro runtime rule that pstack prose grants no publication.",
+      "unit": "skills/poteto-mode",
+      "targetSha256": "21ed4d20a987a7f21f1fbd58c1dbcfc3a4849881f6199e427b45132680a7ffbd"
+    },
+    {
+      "sourcePath": "skills/principle-attack-the-premise/SKILL.md",
+      "targetPath": "skills/principle-attack-the-premise/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-attack-the-premise",
+      "targetSha256": "761024a26ce97aa9d4c46647782c8fe852eadb7ef0c9a431d93ac74515340b62"
+    },
+    {
+      "sourcePath": "skills/principle-boundary-discipline/SKILL.md",
+      "targetPath": "skills/principle-boundary-discipline/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-boundary-discipline",
+      "targetSha256": "24084192288cad748db09422cc14e6e0f1fb8ae10980762e7bc5ab8e60e35425"
+    },
+    {
+      "sourcePath": "skills/principle-build-the-lever/SKILL.md",
+      "targetPath": "skills/principle-build-the-lever/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-build-the-lever",
+      "targetSha256": "0c37e71945f0dfcd0c4517f262102402a1be84b27d2c32e29713ecbeb37a3b8c"
+    },
+    {
+      "sourcePath": "skills/principle-explain-the-number/SKILL.md",
+      "targetPath": "skills/principle-explain-the-number/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-explain-the-number",
+      "targetSha256": "d1c818924bb9de68e0e7e342349bb0b0de0273576341a64c7c88a2a5c9225f65"
+    },
+    {
+      "sourcePath": "skills/principle-fix-root-causes/SKILL.md",
+      "targetPath": "skills/principle-fix-root-causes/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-fix-root-causes",
+      "targetSha256": "2bb6dd9bd6afccd92637cb75a741d9947b74256cf45ec2cbb85d2deb316d0fa0"
+    },
+    {
+      "sourcePath": "skills/principle-foundational-thinking/SKILL.md",
+      "targetPath": "skills/principle-foundational-thinking/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-foundational-thinking",
+      "targetSha256": "188e69ee3296cffd11727859dd97b3a8eb44b94758d338c9cf67ee3562a9a5ab"
+    },
+    {
+      "sourcePath": "skills/principle-make-operations-idempotent/SKILL.md",
+      "targetPath": "skills/principle-make-operations-idempotent/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-make-operations-idempotent",
+      "targetSha256": "34b1bda3af25110e605180b33969d7b3325c5d4b058f8c46e71c335091c9a657"
+    },
+    {
+      "sourcePath": "skills/principle-minimize-reader-load/SKILL.md",
+      "targetPath": "skills/principle-minimize-reader-load/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-minimize-reader-load",
+      "targetSha256": "9377c44dc5de552a0ac97f5d103f8a15c5eec3b3e25b901bf774febe3ce7ee43"
+    },
+    {
+      "sourcePath": "skills/principle-model-the-domain/SKILL.md",
+      "targetPath": "skills/principle-model-the-domain/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-model-the-domain",
+      "targetSha256": "99eb491337572d91ebff90b8ae1fff44a7252eaaeb2601810cbe4c3208f8bcea"
+    },
+    {
+      "sourcePath": "skills/principle-prove-it-works/SKILL.md",
+      "targetPath": "skills/principle-prove-it-works/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-prove-it-works",
+      "targetSha256": "9e98946591ea63763d4fca5b095654bb067f37d8b5691835d1d031f8ff3c0f60"
+    },
+    {
+      "sourcePath": "skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "targetPath": "skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-separate-before-serializing-shared-state",
+      "targetSha256": "62222707f2a8bef68ddb9fa540cab4fb6c562087999797cc299e44c2f1a3c4f2"
+    },
+    {
+      "sourcePath": "skills/principle-sequence-verifiable-units/SKILL.md",
+      "targetPath": "skills/principle-sequence-verifiable-units/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-sequence-verifiable-units",
+      "targetSha256": "953ee6e690792930a03c1148a752729e232ddd88320536a6af2ef9fee0dab642"
+    },
+    {
+      "sourcePath": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "targetPath": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-test-behavior-not-implementation",
+      "targetSha256": "1a21cc45de1abb1d16e7b8c2d1e4775afa41d4d0d370ad05fc3424f5a0597bcd"
+    },
+    {
+      "sourcePath": "skills/principle-type-system-discipline/SKILL.md",
+      "targetPath": "skills/principle-type-system-discipline/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/principle-type-system-discipline",
+      "targetSha256": "36d08db9e66e1a59db47f1d4a2c3b97981302a65a9107d6a69b22d9ef31530a9"
+    },
+    {
+      "sourcePath": "skills/recall/SKILL.md",
+      "targetPath": "skills/recall/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's per-source investigator sweep (no longer routed through the why skill's deleted references) and the poteto-mode reasoning-level line. Kept the code exploration role, supported-reader/no-undocumented-store rules, and MCP access via the subagent's tool set instead of 'agent mode because readonly strips MCP'.",
+      "unit": "resolver-D2",
+      "targetSha256": "798deed317ab5164af4c7d9fdc8ed2dce66728d611a3a773e1beaa052abc79e2"
+    },
+    {
+      "sourcePath": "skills/reflect/references/divergent-reviewer.md",
+      "targetPath": "skills/reflect/references/divergent-reviewer.md",
+      "disposition": "port",
+      "reason": "Upstream deleted it when reflect folded into one file; the merged SKILL.md no longer dispatches reviewers, so the fork's adapted copy was deleted.",
+      "unit": "resolver-D2",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/reflect/references/judgment-reviewer.md",
+      "targetPath": "skills/reflect/references/judgment-reviewer.md",
+      "disposition": "port",
+      "reason": "Upstream deleted it when reflect folded into one file; the merged SKILL.md no longer dispatches reviewers, so the fork's adapted copy was deleted.",
+      "unit": "resolver-D2",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/reflect/references/synthesizer.md",
+      "targetPath": "skills/reflect/references/synthesizer.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/reflect",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/reflect/references/tooling-reviewer.md",
+      "targetPath": "skills/reflect/references/tooling-reviewer.md",
+      "disposition": "port",
+      "reason": "Upstream deleted it when reflect folded into one file; the merged SKILL.md no longer dispatches reviewers, so the fork's adapted copy was deleted.",
+      "unit": "resolver-D2",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/reflect/SKILL.md",
+      "targetPath": "skills/reflect/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's single-pass reflect (no reviewer fan-out or synthesizer), its keep/drop criteria and approval gate. Kept explicit transcript inputs, dropped disable-model-invocation, and mapped plugins/cache and .cursor/skills to installed plugin/Power copies and .kiro/skills.",
+      "unit": "resolver-D2",
+      "targetSha256": "b8db1d60256bc9700ebe2bcb62e05b57c9be790d32e00f380c1cad7b6cb7a765"
+    },
+    {
+      "sourcePath": "skills/reframe/SKILL.md",
+      "targetPath": "skills/reframe/SKILL.md",
+      "disposition": "adapt",
+      "reason": "New skill ported verbatim except the Cursor-only disable-model-invocation frontmatter.",
+      "unit": "new-skills",
+      "targetSha256": "889d63ecd9a93b6b211f2036b18b03e24e60f25baa14ca411f1e2dbf2c65fa29"
+    },
+    {
+      "sourcePath": "skills/setup-pstack/SKILL.md",
+      "targetPath": "skills/setup-pstack/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported the xhigh cap (dropped the unlimited/max budget, migrate old unlimited/max values and tell the user), the 'large matches the defaults' note, and the vendor-not-family cross-judge rule. Kept the Kiro detection flow (kiro-cli --list-models), Kiro role list, .kiro/steering/pstack-models.md output with independent reasoning_effort, and no hard-coded Cursor model defaults or # defaults: N marker.",
+      "unit": "resolver-A",
+      "targetSha256": "8b39b1db0079fc50bcf15f599c4e755e8d30617bf3845ee1fa80c28625dcb608"
+    },
+    {
+      "sourcePath": "skills/sharpen/SKILL.md",
+      "targetPath": "skills/sharpen/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/sharpen",
+      "targetSha256": "05ea3739136407d687d99c4974fc84abfbb8931fc61ee1e4ea15e0f6fab15baa"
+    },
+    {
+      "sourcePath": "skills/show-me-your-work/SKILL.md",
+      "targetPath": "skills/show-me-your-work/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported 'another vendor's model' reviewer wording, dropped the speed control, and added the poteto-mode reasoning-level line. Kept setup-pstack role routing, no guessed identifiers, hidden-model attribution rule and explicit transcript/digest input.",
+      "unit": "resolver-D2",
+      "targetSha256": "f5b0c508cf3e7441f47978a4b466fbf9d731e5b0178622e191888053105fb32a"
+    },
+    {
+      "sourcePath": "skills/statechart/references/render.md",
+      "targetPath": "skills/statechart/references/render.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's shortened render text and Lean flowchart class/CSS additions. Kept pinned Pele with grant-only install in owned scratch, unavailable-renderer reporting, and STATECHART_RENDER_DEPS test rule with no implicit npm.",
+      "unit": "resolver-D2",
+      "targetSha256": "e61f807615eabce1a959f9b5027ea1ee49c05ebe33617776f0c249a1df9fb157"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/backends/mermaid.ts",
+      "targetPath": "skills/statechart/scripts/backends/mermaid.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "ce293d34ce3928d93329bd6d1a889d5722620008dae4339add79ef226c3f9b88"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/frontends/dot.ts",
+      "targetPath": "skills/statechart/scripts/frontends/dot.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "cd2e681ff58c759ddeaa17c2f3d4af1f0c3e71273566be555187b5d0e7767dac"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/janitor.ts",
+      "targetPath": "skills/statechart/scripts/janitor.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "defac41e4cbfca3044c5078c544a0667f857a610c500c5ec96cb3bfaeec7120b"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/kill.ts",
+      "targetPath": "skills/statechart/scripts/kill.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "058df69d1184029e55d7e81b4fd37a6dc8557c9208979fb7032482d5ab0db448"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/backends/lemma-chart.ts",
+      "targetPath": "skills/statechart/scripts/lean/backends/lemma-chart.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "c90c125007747336a47c49c5c07fdbb414fd77773d7f58f1d526fd92a05472e4"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/backends/mermaid.ts",
+      "targetPath": "skills/statechart/scripts/lean/backends/mermaid.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "d199fc34b2d7fe880ccccdfb19c2a27808d9cbbaf9300b5ae84034f369d70e7d"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/backends/proof-chart.ts",
+      "targetPath": "skills/statechart/scripts/lean/backends/proof-chart.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "e6655614a47d6319579588899daa59ebb45806721e0d04504b26e12d276de9f3"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/backends/report.ts",
+      "targetPath": "skills/statechart/scripts/lean/backends/report.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "794fc1df2b7321d6d8f3c3e3879f84b50c29fffbdc7018c91a611d7508fa05c2"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/Extract.lean",
+      "targetPath": "skills/statechart/scripts/lean/Extract.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "61facbc8670af16694ce8ebdf46d1952f2cc17ccb21fcbdda7bb913f638a973e"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/frontends/facts.ts",
+      "targetPath": "skills/statechart/scripts/lean/frontends/facts.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "cbeff21342242e5ed0f714e5c3c930ca3dcf40513bdf89bd1b0fa9f5eb505759"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/frontends/view.ts",
+      "targetPath": "skills/statechart/scripts/lean/frontends/view.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "deaaf238594b757b95ecf1632411b4b61bf6a34e78421535e839a9fe718e8260"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/ir.ts",
+      "targetPath": "skills/statechart/scripts/lean/ir.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "98cd1b1ee803e6ff91610e630dd371330571664ae2053c64cf932b6dd84a0503"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/attribute.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/attribute.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "dbe3315db2d3dcb32998dbed0cfeec6bc5360b55dbc3e4fee4c5f12e079176ab"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/blocks.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/blocks.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "109a3e45ee6f27f986e55ac327a47939615c67b55f8ee4ff9ab7850b58ebfe99"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/budget.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/budget.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "49869391e08720abb1e75e5dc8ebf1fe83ed83f80d8810d8b6628d10f27cfae9"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/check.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/check.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "89cae883e2e5592abfff145ad1286c12953d7a5476eb68da747c7fc4d7fc0ace"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/contract.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/contract.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "f5ff285e501409e3e7f9b2e36d6ff275e2e2bc2b9f856a9367adf684e0c27911"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/fold.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/fold.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "02ad1e9839a7b8cd531311ff4354a63b47537682d9ab142aa010bcc4579ca907"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/inline.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/inline.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "bbf380d3d6808c8cb728c4f42cfbd8418514903f656916d8ad7a2f01d53d6ba0"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/mark.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/mark.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "4516f74b77b0881d1c835daa1d963d8524d270e38c00da0741479d9b0e991a45"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/reduce.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/reduce.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "ad0c7405e9362ddc32d609fcefbc290270046bcf693f022ab9e419221de16151"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/trust.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/trust.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "ca1796c6b94d6ab25025d0b27ea4944973ec24ad4a594fb80a20e507097d848c"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/passes/view-lemmas.ts",
+      "targetPath": "skills/statechart/scripts/lean/passes/view-lemmas.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "c119f8fcc76dfcf8e0fae348abd44772dd37fdbab710d86725b6eec9a49310f8"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/pipeline.ts",
+      "targetPath": "skills/statechart/scripts/lean/pipeline.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "d52436adf46a06c01d14e587a5ef1b2067647927415f82726fb4e6ad44791a2e"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/run.ts",
+      "targetPath": "skills/statechart/scripts/lean/run.ts",
+      "disposition": "adapt",
+      "reason": "Lean 4 proof runner ported; implicit checksum-pinned mise install of Lean is gated behind STATECHART_ALLOW_TOOL_INSTALL=1, matching the fork TLC rule (no implicit installation).",
+      "unit": "executables",
+      "targetSha256": "db80ac8ddc5c6ec41fb65a8166c813dd65af9f878c2a025abed2f31cd444459c"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/lean/toolchain.ts",
+      "targetPath": "skills/statechart/scripts/lean/toolchain.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "765eb8738cd597b8b07618d121677e96729ccfdb7b9b8e182f0caacfc9add65d"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/run.ts",
+      "targetPath": "skills/statechart/scripts/run.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "ce3c84d4274e72e9452e2f45dfc00805cc97bacdcf336854bc6013fd1c376819"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/statechart.ts",
+      "targetPath": "skills/statechart/scripts/statechart.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/chart.test.ts",
+      "targetPath": "skills/statechart/scripts/test/chart.test.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "e5c4bb0dcb9bcb570066d427ee768b2eb01aea87aa3bd9136c8e92459f513ae4"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/cli.test.ts",
+      "targetPath": "skills/statechart/scripts/test/cli.test.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "3e20e89bf917c86f558b7167296c836f894240921915ac8f541170f8e8786a8f"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/corpus.test.ts",
+      "targetPath": "skills/statechart/scripts/test/corpus.test.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "b280d27ca7c33bb9a8df2fbbd6d59c5b8c41e3ceaad0c7c73fba4ce9af85824b"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/corpus/Login/chart.mmd",
+      "targetPath": "skills/statechart/scripts/test/corpus/Login/chart.mmd",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart/corpus",
+      "targetSha256": "2aba56af645f56e371a87c22908e110ab259bed055a979d348220209d89b9862"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/drawn.ts",
+      "targetPath": "skills/statechart/scripts/test/drawn.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "369ac67009b9ddfa19e080b9f99e2eeb59fc3616c2b374a92b5b1e653df55919"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/labels.ts",
+      "targetPath": "skills/statechart/scripts/test/labels.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "12c8403517b423ea7af0ed5c5d788ff872f9ba127ca11555ae128076a27a83ca"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-attribute.test.ts",
+      "targetPath": "skills/statechart/scripts/test/lean-attribute.test.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "1d47b3c4e09f66a98548466b91dfda90540b278d65ed2563943e6fef0969b74c"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-cli.test.ts",
+      "targetPath": "skills/statechart/scripts/test/lean-cli.test.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "61f341d9ff4bd82dfebd2a734afd968326e84923bdef7d7ac503ebd960ad9c17"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "f75965305bf0eae6b2cf25bce77a2cf56a8b2f795a867f051bcdb189ccdb5703"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "a82340e6f704788191288fd3427e64d72f80ad4402ececfed8c9587fcefb1a52"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "66bc702eb4116daf4333edcf721c8a22d20a552c112edaad0f23a95d55d8b643"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/BranchFold/report.md",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/BranchFold/report.md",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "b7b3813baaa966bffe900382ca8a0c19a61166eae798f7a0b0862d152dbc4caa"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "53aae0d03209c54a3d221cb237061f10a0471db462c08714cad9b24039925086"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Clean/expected.exit",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Clean/expected.exit",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Clean/facts.json",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Clean/facts.json",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "6dc559d07add0d4703001a00825c58301d104ca5e4ea22ff8f33956fde3fa518"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "0d62d7ad9d629502ba7754986389338cd33628a6d1600cece882ec7ab3cd6ad1"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "0452d60b29b8392e2b38cf6afbd10654289db3ebb787b8079c1465fa5645c6c8"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Clean/report.md",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Clean/report.md",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "549810aa2bbdfd4ac72ff3b8f549e485e6466fb658a71336e52bd093f5502103"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "dadaea4efce31360a86c6b286bbb93056699441441849549ff9d58c1aeb8858b"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "a4406ac1604aec18728995821d7e5bea5f6604f819bb8a31d3531a9f2178e709"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "21b4f82bd00ccfff8ed7732d4ad34b3dc952d105085fc193c43592197e375a90"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "64c2568b90949e5a503a228cf747a1684bb2b1b0e00008280b472eefd4ef8c01"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "250e861134f2c08c1bf69c1c0e3bb69002ac71c90a1c771d46fed38da0db63f3"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "269f41e897aead427f85a963b51d745c660ac2a9820233d60fd2151f563a4919"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "94b51a4730c819a22ec856b43cc2dbd8dac06c7165b23ead0a1d38b2305a6de7"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "24606913213762943b3f1389da34d84f86a032aeaf452ec0797bcca9aa971d04"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/EquationArms/report.md",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/EquationArms/report.md",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "efdf8f59e2de22c6a099f82deeca86e8a5c553011361115b343c2d81e672301d"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "d61491532c67098e4034a3c617c6595d0866a61ddd3a6e358ac61eab2170393c"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "eea7b072dce25abb07d9123ddf50baed523da2e8c7a1b2f6fb691d6447dd070c"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "5f0374849709cb115bbf10d3a07f168eefb8a01536c37e2d1c614c281e193e05"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "11f365ed65a15db04fe476df46f2916bd4706714e3c58b26382f6a95e4ee9d5c"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "7158dfb17ecf56712e4413f950f79911b0cf931fdaa89830de15db54b42d2b91"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "468fed97e7a0c5227a5f4a0eaf9193d42130033e5bca1b34423354708a6c1ab6"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "f6ea3ac328fc2878a9a9d5faf06ece1efde91cf4f80104d99df6974002e96c59"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "edbb3aeffbf4ac61006a0185cdd1d957b4e57afdc1174f8cc7d642f6f52fa967"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "9af8f3004d42413eecbda96e2637a3eef3ad415c5327d666c3edad8e31f08afd"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Mutual/facts.json",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Mutual/facts.json",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "344a485cf2c17282c61fed675db0b4b417ba90682755919583ce9be942913a6e"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "2f4f33fe078c581a11d0665a5d97c92b324e99356aabdedc2ea0c6c1439af6bf"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "1af31b0a53e7ac75b8cf363cf27ad18818c1ce4e870bd76a1ee2cfe71f01ee2e"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "2bf12895f873e729a699b32e31da8352e2575842c7716c4d8f53514976cf461a"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/Mutual/report.md",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/Mutual/report.md",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "b67d7a57f4809add4d8e33c1e89d76959af42922afcc77a8d3039d33c0c21d09"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "3a78309d07368054e08ee9f975cf9f97e089f85cfe8c963d89232f94ec7ea916"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "8db6b8334ec1b07b0be9f4c71e0e88cb341a8241f7e7af6538ef1ccd595a8370"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "54f4b7144282b9a07cd2d789a07b2d3d73219460a03010c5bfbb4920a599665c"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "29a5b6c8065a45016cd31746b3ef78b4f07be0e09c2ec7e53b77786664194c98"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "a6a5ca2ebb11dd2be54cb411b73eb8c3b355c930a4fc1736e788c54b96d89939"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/TermMode/facts.json",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/TermMode/facts.json",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "1dcdf0d00cb9da6cd2a0e01e4e43a2b1548c83f9d89acf1ed94ed7ab1269b8ff"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "8d1d4942fe8908637c9baa8974b1f7b69be1adb20660738f9394f7584639b747"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/TermMode/report.md",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/TermMode/report.md",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "87b39fc5472c2b9dffca1ab99d63291bf2d89bfe1d18d86d3146d2c977ae4143"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "755cd2fba4d7c25fba68e83b75273cc84207c11302bb0016b8696adf20163164"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "60eab0c02c3ef3b40bfa5c9150bdd3b884319f1cf40078ba237e8c83586d1690"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "d3bc8088575f93962e55d28c66e0936f4048566e1d855267b635270965a13fd4"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "d80609eefe9918bbbdbcde8f2d184c6b599c1ff45d4734e190a1a6d93a1a4fd8"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/WithSorry/report.md",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/WithSorry/report.md",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "fcc0e88539c33834c4db59c54851fd92e930f6cf54fe48c3ed4fc62341e4adfe"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean",
+      "targetPath": "skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "badd9631cbeb1444946630c24f55b10427714e7c3068a3714001982d3b9ca499"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-deps.test.ts",
+      "targetPath": "skills/statechart/scripts/test/lean-deps.test.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "9cd77c18d07ef598642835e45542ade78988b206ecdad5520ffda0bc8e78527f"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-live.test.ts",
+      "targetPath": "skills/statechart/scripts/test/lean-live.test.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "22dbeea6bbfb9c1c14e077d6c41af0e978ac61526157725472fb037c304b0121"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-render.test.ts",
+      "targetPath": "skills/statechart/scripts/test/lean-render.test.ts",
+      "disposition": "adapt",
+      "reason": "Lean renderer tests ported; replaced the implicit npm install into ~/.cache with the fork STATECHART_RENDER_DEPS prepared-directory gate and skip, like render.test.ts.",
+      "unit": "executables",
+      "targetSha256": "ee027ed80204acacb56296704fd4c74acd325be35658a048510b9c9f49dc1c31"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-steps.test.ts",
+      "targetPath": "skills/statechart/scripts/test/lean-steps.test.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "0b69522214bef8a7fc7c40f3db13d8e3764498d0aef2ce85ae11056f29766497"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/lean-view.test.ts",
+      "targetPath": "skills/statechart/scripts/test/lean-view.test.ts",
+      "disposition": "port",
+      "reason": "New upstream file added verbatim (mode preserved); reviewed for Cursor model slugs, client paths and install/network effects with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "a61ac178d51a68ba70cd1d81e7a8c09416f539c04767df6759037b2d72594443"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/messages.test.ts",
+      "targetPath": "skills/statechart/scripts/test/messages.test.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "70dc23d0a9c76e9949f052c8f426d35463a1416aca2457d09de544654d0f5721"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/pipeline.test.ts",
+      "targetPath": "skills/statechart/scripts/test/pipeline.test.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "e2f6bc9809abad6036bf9993ab423150e04a4f6e57d0c9d02bddc6099a316803"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/test/render.test.ts",
+      "targetPath": "skills/statechart/scripts/test/render.test.ts",
+      "disposition": "adapt",
+      "reason": "Merged the new Pele title-bar regression and gave it the fork { skip } renderer-dependency gate.",
+      "unit": "executables",
+      "targetSha256": "87ad393e05aa3481774242013a7fbad40e657265735738c317346ebb9ffa8c41"
+    },
+    {
+      "sourcePath": "skills/statechart/scripts/worker.ts",
+      "targetPath": "skills/statechart/scripts/worker.ts",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/statechart",
+      "targetSha256": "9a2ef071a41d68a93d67b4723558307d09bfbf9ff7c17591d5d797710a589f58"
+    },
+    {
+      "sourcePath": "skills/statechart/SKILL.md",
+      "targetPath": "skills/statechart/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported Lean 4 proof mode (run section, TLA+/Lean workflows, chart budget, Pele rendering) and the new description. Kept the Kiro execution boundaries: authorized scratch for --out and Lake copies, existing verified TLC/Java/Lean toolchains, no implicit install without STATECHART_ALLOW_TOOL_INSTALL grant; dropped disable-model-invocation.",
+      "unit": "resolver-D2",
+      "targetSha256": "e0c57218676aa80f51a44b43b9fb747291a25368b71617a4cc46330980852848"
+    },
+    {
+      "sourcePath": "skills/swarm/SKILL.md",
+      "targetPath": "skills/swarm/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's reasoning-level line replacing effort/speed wording and the shortened writable-output step. Kept the swarm workers role from .kiro/steering/pstack-models.md, auto fallback, no guessed IDs, instead of the Cursor rule file and opus default slug.",
+      "unit": "resolver-D2",
+      "targetSha256": "0cf3cf281469f40fc86132c43b23d5efb376b8a0fc157aa4db8e829b5760503e"
+    },
+    {
+      "sourcePath": "skills/teach/SKILL.md",
+      "targetPath": "skills/pstack-teach/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/teach",
+      "targetSha256": "fe7b3bf6a64ba56e04b2f188bc7ee29d8afdaa251a24c29bb82e5706d5402de3"
+    },
+    {
+      "sourcePath": "skills/technical-writing/SKILL.md",
+      "targetPath": "skills/technical-writing/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/technical-writing",
+      "targetSha256": "ed976064e4fa0838c7d476a34df71027e16da47b4aee491c44004401f3c8f4cd"
+    },
+    {
+      "sourcePath": "skills/unslop/SKILL.md",
+      "targetPath": "skills/unslop/SKILL.md",
+      "disposition": "port",
+      "reason": "Upstream change applied by a clean three-way merge onto the fork file; fork adaptations outside the changed lines kept; added lines scanned for Cursor slugs/paths with none found.",
+      "unit": "skills/unslop",
+      "targetSha256": "9c0399ffe9081b5f415234bb94990f48f3b83e80935e1fe337ab929a49800818"
+    },
+    {
+      "sourcePath": "skills/why/references/epistemics.md",
+      "targetPath": "skills/why/references/epistemics.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/investigator-prompt.md",
+      "targetPath": "skills/why/references/investigator-prompt.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/source-playbook.md",
+      "targetPath": "skills/why/references/source-playbook.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/sources/code-archaeology.md",
+      "targetPath": "skills/why/references/sources/code-archaeology.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/sources/databricks.md",
+      "targetPath": "skills/why/references/sources/databricks.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/sources/datadog.md",
+      "targetPath": "skills/why/references/sources/datadog.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/sources/incident-postmortem.md",
+      "targetPath": "skills/why/references/sources/incident-postmortem.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/sources/linear.md",
+      "targetPath": "skills/why/references/sources/linear.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/sources/notion.md",
+      "targetPath": "skills/why/references/sources/notion.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/sources/sentry.md",
+      "targetPath": "skills/why/references/sources/sentry.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/sources/slack.md",
+      "targetPath": "skills/why/references/sources/slack.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/references/synthesizer-prompt.md",
+      "targetPath": "skills/why/references/synthesizer-prompt.md",
+      "disposition": "port",
+      "reason": "Upstream deleted the file and the fork copy was byte-identical to the pinned base; the folded SKILL.md no longer references it.",
+      "unit": "skills/why",
+      "targetSha256": null
+    },
+    {
+      "sourcePath": "skills/why/SKILL.md",
+      "targetPath": "skills/why/SKILL.md",
+      "disposition": "adapt",
+      "reason": "Ported upstream's collapse to one record-first paragraph, removing all references/* pointers and the investigator/synthesizer fan-out. Kept a one-line Kiro rule to use only exposed evidence tools within permissions; dropped disable-model-invocation.",
+      "unit": "resolver-D2",
+      "targetSha256": "9ec66163d4cec10441cc3f079a977eddaa564463ac0e074f385bb085eea600f0"
+    }
+  ],
+  "review": {
+    "portability": "independent subagent 30b3e07fe17d0457 (claude-opus-5.5, effort unavailable): CHANGES-NEEDED, 3 should-fix + 4 nits; all addressed except guide 01-setup role-default wording nit (pre-existing).",
+    "updaterSpec": "independent subagent 37775ab612483745 (claude-opus-5.5, effort unavailable): CHANGES-NEEDED, 6 should-fix + 3 nits; all addressed (Lean install-gate regression test added, provenance advanced)."
+  }
+}

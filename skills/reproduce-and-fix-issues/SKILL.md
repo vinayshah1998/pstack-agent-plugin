@@ -27,7 +27,7 @@ Fail closed when configuration, required tools, control adapter, or feature map 
 2. **Accept triage.** Proceed only for one trusted bug or performance marker under the frozen thread. Stop for conflicting, untrusted, missing, or timed-out markers.
 3. **Apply ownership gates.** Stop when a person owns the fix. When an open pull request or merged commit plausibly fixes it, follow `references/verify-existing-fix.md`.
 4. **Load control contract.** Read `references/control-adapter.md` and the configured feature map. Require bring-up, real interaction, read-only inspection, screenshots, recording, reset, and cleanup.
-5. **Study the report.** Read the full thread and tracker item. Use `how` and `why` to form competing root-cause hypotheses. Delegate only narrow read-only questions.
+5. **Study the report.** Read the full thread and tracker item. Trace the action through the repository. Use `why` for regression history and defensive code. Form competing root-cause hypotheses. Delegate only narrow read-only questions.
 6. **Reproduce twice.** Drive the mapped user path, observe the discriminating broken state, reset independently, and reproduce again. Capture a read-only state cross-check when possible.
 7. **Review evidence.** Record the complete path, broken-state screenshot, recording, and exact steps. A read-only media reviewer must confirm that the artifact visibly shows the discriminating state.
 8. **Report the outcome.** Keep blocked or not-reproduced detail in operations output. For confirmed reproduction, post at most one concise source-thread reply after preflight.

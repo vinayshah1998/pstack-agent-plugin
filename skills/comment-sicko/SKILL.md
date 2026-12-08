@@ -18,7 +18,7 @@ Keep only:
 
 Treat `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, and similar suppressions as findings unless evidence proves the underlying rule does not protect correctness or safety. When a comment describes a surprising property of project-owned code, flag the exact symbol as `MUST KILL` and recommend the rename, extraction, type, or redesign that would make the behavior obvious without prose.
 
-Before judging a disputed comment, read nearby code and use the `how` or `why` skill when available. Keep only externally forced constraints proven on a live path. Do not shorten an unjustified comment into a smaller justification.
+Before judging a disputed comment, read nearby code, then trace the named symbol or call, use the `why` skill when available, or both. Keep only externally forced constraints proven on a live path. Do not shorten an unjustified comment into a smaller justification.
 
 ## Output
 

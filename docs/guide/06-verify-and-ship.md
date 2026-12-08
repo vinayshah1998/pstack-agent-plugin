@@ -103,7 +103,7 @@ After covered code changes without rechecking, use `maintain-formal-verification
 
 ## Show behavior as a statechart when available
 
-The `statechart` skill can interpret TLA+ behavior as reader-facing states and shortest counterexample paths. Keep chart generation linked to the checked model and verify any alleged bug path against real code before presenting it as a product finding. If the skill, verifier or rendering tool is unavailable, disclose the gap rather than inventing a chart. Do not copy machine-specific command paths into generated workflows.
+[`/statechart`](../../skills/statechart/SKILL.md) draws a Mermaid statechart of what the user sees, generated from a TLA+ model, so the picture and the checked model can't drift apart. The reader's rules ("you never see Synced while you're offline") become invariants. The chart marks each state that breaks a rule, and the report gives the shortest path to it in the reader's words. Before the hand-off, the agent reproduces each bug path in the real code, so a modeling error doesn't reach the reader as a bug. It also compiles a Lean 4 proof into a lemma dependency flowchart and proof tree, flagging unproven gaps, failing steps, native code, and custom axioms. If the skill, its checker, or the Lean toolchain isn't available, the agent reports the gap instead of inventing a chart.
 
 ## Open the PR
 
@@ -111,7 +111,7 @@ The `statechart` skill can interpret TLA+ behavior as reader-facing states and s
 /poteto-mode open the pr. small ordered commits, evidence in the description.
 ```
 
-The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) works from a worktree, rebases the work into small ordered commits, cleans the diff, unslops the prose, and returns the PR link. Five narrow PRs beat one fat one, and stacked follow-ups beat a growing branch.
+The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) works from a worktree, rebases the work into small landable commits, cleans the diff, writes a one-minute briefing as the body, and opens the PR ready. Stacked follow-ups beat a growing branch.
 
 ## Drive the PR to merge-ready with Babysit
 
@@ -121,7 +121,7 @@ An open PR starts collecting blockers immediately. Checks fail, reviewers commen
 /poteto-mode babysit this pr. get it green.
 ```
 
-Babysit watches the PR through a supported GitHub watcher or an available verified forge CLI, and takes blockers in order: conflicts, review threads, then CI. Known fixes batch into one named push only when publication is authorized. Triage noise skeptically and keep actual disproof. Status-only requests return a bounded snapshot without starting a loop:
+Babysit watches the PR, with a bundled watcher on GitHub or the Origin CLI when it's available, and takes blockers in order: conflicts, then review threads, then CI. It never rebases or force-pushes. A conflict or a stale base comes back to you with the branch that needs the rebase. It pushes fixes only when you've authorized publication. The comment triage is skeptical, because humans and bots file real catches and noise in the same list. A real finding gets a fix, and noise gets dismissed with the disproof posted on the thread. When all you want is status, ask smaller and Babysit answers without starting the loop:
 
 ```text
 /poteto-mode check on pr 123. anything outstanding?

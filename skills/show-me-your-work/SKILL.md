@@ -63,7 +63,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, use an independent review context from a different model family when the host can verify and select it. Self-review is not a substitute. Preserve the approved `setup-pstack` role and independent effort overrides; use speed only when the host exposes it independently, per `poteto-mode`. When a supported constrained review interface hides model or effort, record them as unavailable and do not claim cross-family attribution. The reviewer reads the trail and explicit transcript/export or visible-session digest, then flags risks rather than redoing the work.
+Before handing back, dispatch a review subagent on another vendor's model than the one that did the work, when the host can verify and select it. Self-review is not a substitute. Model routing comes from the approved `setup-pstack` role map; never guess an identifier. When a supported constrained review interface hides the model, record it as unavailable and do not claim cross-vendor attribution. The subagent reads the audit trail and the run's explicit transcript, export or visible-session digest, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

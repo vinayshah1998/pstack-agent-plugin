@@ -2,10 +2,10 @@
 
 - Source repository: `https://github.com/cursor/plugins`
 - Source directory: `pstack/`
-- Source commit: `c742dd61706fbacc1b95f1a20b7b988cf096ce6c`
-- Source plugin version: `0.15.36`
+- Source commit: `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`
+- Source plugin version: `0.15.51`
 - Standalone subtree head before port edits: `29bb0c786e8beaa603893a36584244d7e0143639`
-- Portable plugin version: `0.15.36`
+- Portable plugin version: `0.15.51`
 - License: MIT
 
 The portable plugin version mirrors the source plugin version. It moves only when the parent's `.cursor-plugin/plugin.json` version moves, so port-only changes between parent releases do not bump it.
@@ -196,3 +196,17 @@ The reviewed implementation is fork commit `bf7edf05abba49b7dff540cf1f90dfb07d5a
 Validation at that implementation records 368 statechart passes without skips, strict full statechart compilation without added `skipLibCheck`, 14 updater tests, 61 watcher and plan tests, and 62-skill package validation. Renderer proof is offline SVG, parser and theme behavior, not browser pixels. The earlier watcher declaration and `skipLibCheck` qualification remains separate. The final standalone validation helper refuses preexisting children before setup, binds current helper and fixture hashes, and fingerprints the full resolved compiler package.
 
 This release acceptance changes only the portable version, provenance and disposition metadata. The implementation's historical whole-tree receipts apply to the reviewed commit above, not to the later metadata-only release commit. Publication, remote promotion, native delivery and actual Crew consumption are separate checks.
+
+### c742dd6 to aa9d1df (0.15.36 to 0.15.51)
+
+Ten parent commits: new default-model and effort routing, one-file `why`, `how`, `architect` and `reflect`, a shared `worker.md`, the `/reframe` and `/no-prose` skills, Lean 4 proof compilation for `statechart`, native-Windows TLC fixes, and removal of the `orchestrate` playbook and the plan checker. All 206 changed source paths are dispositioned in `docs/upstream-port-aa9d1df.json`: 152 port, 49 adapt and five skip decisions.
+
+- Model routing: parent model names, Gemini/Grok seat changes and per-role effort defaults are not copied. Playbooks and skills now say to pick each subagent's reasoning level for the job through the `poteto-mode` Subagents section, which applies it with the host's independent `reasoning_effort` control inside the approved `.kiro/steering/pstack-models.md` role map and its explicit overrides.
+- `skills/poteto-mode/worker.md`: adapt. Its stop list adds production, credential and publication pauses, and it grants no push, PR or external-write authority.
+- `skills/statechart/scripts/lean/run.ts`, `test/lean-render.test.ts`, `test/render.test.ts`: adapt. The Lean `mise` fallback installs only with `STATECHART_ALLOW_TOOL_INSTALL=1`, with a regression test in `test/lean-cli.test.ts`. Renderer tests use the `STATECHART_RENDER_DEPS` prepared directory instead of an implicit `npm install`.
+- `skills/no-prose/SKILL.md`, `skills/reframe/SKILL.md`: adapt. Cursor-only frontmatter dropped and `.cursor/` inventory paths mapped to `.kiro/`.
+- `playbooks/orchestrate.md`, `scripts/check-plan.mjs`, `scripts/check-plan.test.ts`: port. Deleted with the parent; no live reference remains.
+- Benny and `comment-sicko` client files: adapt into `skills/triage-issue-reports`, `skills/reproduce-and-fix-issues` and `skills/comment-sicko`, which trace the code path and use `why` instead of `how`.
+- `.cursor-plugin/plugin.json`, `agents/poteto-agent.md`, `automations/benny/FOR_AGENTS.md`, `automations/benny/skills/setup-benny/SKILL.md`, `docs/harness/claude-code.md`: skip. Cursor or Claude Code client-only.
+
+Two independent reviews (portability; references, ledger and executables) returned CHANGES-NEEDED; their findings were applied before acceptance. Reviewer model was `claude-opus-5.5`; reasoning effort was unavailable. Validation: plugin validator (64 skills), 14 updater tests, statechart suite 292 pass and 0 fail with 201 skips because TLC, Lean and audited renderer dependencies were absent on the validating host. Watcher tests, strict typecheck and `kiro-cli agent validate` were not run (no Bun dependencies, no `tsc`, CLI not logged in).

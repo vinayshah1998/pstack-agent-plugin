@@ -69,7 +69,7 @@ Before handoff, an independent reviewer reads the trail and the authorized trans
 
 ## When the night holds a queue, not a task
 
-The contract above drives one task to one finish condition. Some nights hold more, a queue of independent changes or a whole program. Three playbooks scale the same trust up.
+The contract above drives one task to one finish condition. Some nights hold more, a queue of independent changes or a whole program. Two playbooks and one skill scale the same trust up.
 
 [Autopilot-full](../../skills/poteto-mode/playbooks/autopilot-full.md) runs independent PRs through one owner each. A fresh verification swarm checks the code-ready patch. A later rebase or minor fix requires a fresh verifier on the actual resulting patch; new behavior or a large new diff requires the full swarm again. No owner merges on its own verdict, and a verification gap leaves publication or merge unarmed:
 
@@ -83,15 +83,15 @@ The contract above drives one task to one finish condition. Some nights hold mor
 /poteto-mode autopilot these five changes, but don't merge. i'll land them in the morning.
 ```
 
-[Orchestrate](../../skills/poteto-mode/playbooks/orchestrate.md) fits programs that outlive one agent. A coordinator assigns bounded scopes, checks actual artifacts and does not write application code itself. Use it for multi-day work, not a task one agent can finish within the session budget. Bounded source work remains the fallback when persistent orchestration is unavailable:
+A whole program, such as a migration across many packages, has no playbook of its own. `/poteto-mode` routes large or cross-cutting work to [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs one rigorous run for it:
 
 ```text
-/poteto-mode orchestrate the store migration. own it until every package is converted and merged. i'll check in twice a day.
+/poteto-mode migrate every package to the new store. own it until each one is converted and merged. i'll check in twice a day.
 ```
 
 ## Run many projects in parallel
 
-Use one coordinator session per body of work, such as a feature, a migration, a performance push, or a cleanup. Keep each writer in its own worktree. When the host supports separately operated cloud sessions, an operator can use them for work that must outlive the current session.
+Give one coordinator session a body of work, such as a feature, a migration, a performance push, or a cleanup. The coordinator doesn't write code. It directs subagents, each writer in its own worktree. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the kickoff's bar, decide reversible calls instead of asking you, and open PRs ready for review when the run is authorized to publish. Work that must outlive the current session needs a separately operated cloud session, when the host supports one.
 
 A few habits help:
 
@@ -115,6 +115,6 @@ Every loop above still waits for you to start it. A scheduled or event-driven au
 
 Use the host's scheduler or an external event listener to start these stages. If neither exists, run bounded work in the current session and report that durable automation is unavailable.
 
-**Pitfall:** a duration is not a finish condition. "work on this for 4 hours" gives the agent nothing to check, and you'll wake up to four hours of motion instead of a result. Give `/loop` a predicate that can pass or fail.
+**Pitfall:** a duration is not a finish condition. "work on this for 4 hours" gives the agent nothing to check, and you'll wake up to four hours of motion instead of a result. Give the run a predicate that can pass or fail.
 
 Next: [Steer with principle names](./08-principles.md).

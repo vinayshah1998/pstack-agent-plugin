@@ -24,7 +24,7 @@ Load external Benny configuration. If configuration or required capabilities are
 
 1. **Freeze coordinates.** Derive the root thread timestamp from the trigger, verify it belongs to the configured source channel, and store both values as immutable data.
 2. **Read evidence.** Read the entire thread and all relevant attachments. Separate observed facts from hypotheses. Say when an attachment cannot be inspected.
-3. **Trace likely cause.** Use the `how` skill for the likely code path and `why` for regression or defensive-code history. A bounded trace is enough; never invent an owner when source access is unavailable.
+3. **Trace likely cause.** Trace the likely code path. Use the `why` skill for regression or defensive-code history. A bounded trace is enough; never invent an owner when source access is unavailable.
 4. **Classify.** Choose bug, performance, feature request, question or feedback, or reroute. When bug versus feature is unclear, ask one focused question and create nothing.
 5. **Route.** Apply a configured routing map only when product area, code path, or error signature supports the route. A keyword alone is insufficient. See `references/routing.example.md`.
 6. **Deduplicate.** Search by source URL, signature, area, trigger, symptom, version window, and suspected regression. Distinguish confident duplicate, possible relation, weak resemblance, and no match.

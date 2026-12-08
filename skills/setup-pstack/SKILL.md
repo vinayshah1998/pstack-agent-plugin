@@ -21,22 +21,25 @@ Treat that output as authoritative for the current account. Other clients must u
 
 ## 2. Load current state
 
-On Kiro, prefer project configuration at `.kiro/steering/pstack-models.md`. Use `~/.kiro/steering/pstack-models.md` only when the user explicitly requests a global mapping. Read the existing file when present. Treat its `reasoning budget` and `reasoning effort` lines as the current choice. If they are absent, start with the `large` budget and `xhigh` effort. Treat any role not listed in step 4 as retired. Drop it from the working map and record it for the role summary in step 4.
+On Kiro, prefer project configuration at `.kiro/steering/pstack-models.md`. Use `~/.kiro/steering/pstack-models.md` only when the user explicitly requests a global mapping. Read the existing file when present. Treat its `reasoning budget` and `reasoning effort` lines, its role values, and any explicit per-model or per-role effort override as the current choices. If the budget and effort lines are absent, start with the `large` budget and `xhigh` effort. Treat any role not listed in step 4 as retired. Drop it from the working map and record it for the role summary in step 4.
+
+An `unlimited` budget or a `max` effort comes from an older setup, because no role runs above `xhigh`. It becomes `large` with `xhigh`, and a `max` override becomes `xhigh`. Every other value is the user's choice and stays. Tell the user which values you replaced.
 
 ## 3. Choose a reasoning budget
 
-Prefer structured input over free text. Offer these choices and show the current choice when one exists:
+Prefer structured input over free text. Offer these choices and show the current choice when one exists. With no existing file, say that `large` matches the skill defaults.
 
-- `unlimited` uses `max` reasoning effort.
 - `large` uses `xhigh` reasoning effort.
 - `medium` uses `high` reasoning effort.
 - `small` uses `medium` reasoning effort.
+
+The ladder is `xhigh` > `high` > `medium` > `low`, and no role runs above `xhigh`. The budget sets the map's default effort, the starting level poteto-mode adjusts per job. On a re-run, keep every role the user changed and every explicit effort override.
 
 On Kiro, apply the selected effort through the independent `reasoning_effort` dispatch field for every pstack subagent. Keep each model identifier unchanged. If another host has no independent effort control, use only that host's documented mechanism and report the limitation. Never infer effort from a model identifier.
 
 ## 4. Map roles
 
-Show every role with its current model or named agent. Also list each retired role line dropped in step 2. Mark any explicit identifier outside the applicable detected set as needing a choice. Ask whether to accept it as-is or change specific roles, offering detected models or agents plus `inherit-parent` and `auto` as options. Both aliases inherit the parent chat model when the host supports that behavior. Prefer structured input over free text when available. For panel roles (`adversarial reviewers`, `arena candidates and judge`, and `architecture candidates`), use a list only when the host can dispatch its entries independently: one subagent runs per entry, so the list length sets fan-out. Arena chooses one judge in preference order from verified families other than the parent's; `auto` and `inherit-parent` do not qualify as cross-family judges. Report unknown family attribution or unavailable judging rather than guessing. `swarm workers` is the default role assignment for every worker unless a race assigns another role per arm.
+Show every role with its current model or named agent. Also list each retired role line dropped in step 2. Mark any explicit identifier outside the applicable detected set as needing a choice. Ask whether to accept it as-is or change specific roles, offering detected models or agents plus `inherit-parent` and `auto` as options. Never offer an effort above `xhigh`. Both aliases inherit the parent chat model when the host supports that behavior. Prefer structured input over free text when available. For panel roles (`adversarial reviewers`, `arena candidates and judge`, and `architecture candidates`), use a list only when the host can dispatch its entries independently: one subagent runs per entry, so the list length sets fan-out. Arena chooses one judge in preference order from verified vendors other than the parent's. Models from one vendor count as one, so two Claude models never cross-judge each other. `auto` and `inherit-parent` never judge. Report unknown vendor attribution or unavailable judging rather than guessing. `swarm workers` is the default role assignment for every worker unless a race assigns another role per arm.
 
 Map these roles to an available model or named agent:
 
@@ -63,7 +66,7 @@ Read each model's description in the list output before assigning it. Some exper
 
 ## 5. Validate
 
-Every explicit model must occur in the detected Kiro model list. Every named agent must validate with `kiro-cli agent validate`. The reasoning effort must be `medium`, `high`, `xhigh`, or `max`, as selected by the budget table. Replace unavailable role entries with `auto` or another confirmed identifier.
+Every explicit model must occur in the detected Kiro model list. Every named agent must validate with `kiro-cli agent validate`. The reasoning effort must be `medium`, `high`, or `xhigh`, as selected by the budget table. An explicit override must be `low`, `medium`, `high`, or `xhigh`. No value runs above `xhigh`. Replace unavailable role entries with `auto` or another confirmed identifier.
 
 ## 6. Write Kiro steering
 
@@ -76,6 +79,7 @@ inclusion: always
 # pstack role mapping. One line per role. Delete a line to fall back to the skill default.
 # `inherit-parent` or `auto`: use the parent chat model. Entries in a panel list each count toward its fan-out.
 # Apply `reasoning effort` through the host dispatch control. Do not add it to model identifiers.
+# Optional explicit per-model or per-role effort overrides go in a `## Reasoning override` section, at `xhigh` or below.
 
 - reasoning budget: large
 - reasoning effort: xhigh
